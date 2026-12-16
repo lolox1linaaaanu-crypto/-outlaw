@@ -715,6 +715,7 @@
                     </div>
                     <p id="loggedEmailDisplay" class="font-mono text-xs sm:text-sm font-bold text-oa-primary break-all" dir="ltr"></p>
                     <p id="loggedNameDisplay" class="text-xs text-oa-muted"></p>
+                    <p id="loggedDebug" class="text-[10px] text-oa-muted font-mono break-all" dir="ltr"></p>
                 </div>
 
                 <button id="modalAdminQuickBtn" onclick="closeLoginModal(); openAdminPanel()"
@@ -1114,6 +1115,13 @@
                 loggedView.classList.remove('hidden');
                 document.getElementById('loggedEmailDisplay').textContent = currentSession.email;
                 document.getElementById('loggedNameDisplay').textContent = currentSession.name ? `الاسم: ${currentSession.name}` : '';
+                {
+                    const u = auth && auth.currentUser;
+                    document.getElementById('loggedDebug').textContent = !auth
+                        ? 'DIAG: firebase NOT initialized (auth=null)'
+                        : !u ? 'DIAG: no firebase user'
+                        : `DIAG: anon=${u.isAnonymous} verified=${u.emailVerified} providers=[${(u.providerData||[]).map(x=>x.providerId).join(',')}] email=${u.email} admin=${isAdminSession()}`;
+                }
                 
                 const badge = document.getElementById('activeRoleBadge');
                 if (isAdminSession()) {
