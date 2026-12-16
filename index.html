@@ -417,6 +417,7 @@
             <div class="flex items-center gap-4">
                 <button onclick="openSectionModal('booking')" class="hover:text-oa-text transition">تواصل معنا</button>
                 <button onclick="toggleCartDrawer(true)" class="hover:text-oa-text transition">سلة المشتريات</button>
+                <button onclick="openTermsModal()" class="hover:text-oa-text transition">الشروط والأحكام</button>
             </div>
         </div>
     </footer>
@@ -532,6 +533,82 @@
         </div>
     </div>
 
+    <!-- ==================== نافذة الشروط والأحكام وسياسة الشراء ==================== -->
+    <div id="termsModal" class="fixed inset-0 z-[66] hidden modal-backdrop flex items-center justify-center p-3 sm:p-5">
+        <div class="modal-panel bg-oa-card border border-oa-border rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl shadow-black">
+            <div class="px-5 py-4 border-b border-oa-border flex items-center justify-between bg-oa-darkRed/30 rounded-t-2xl">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-oa-primary/20 border border-oa-primary flex items-center justify-center text-oa-primary">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-oa-text">الشروط والأحكام وسياسة الشراء</h3>
+                        <p class="text-xs text-oa-muted">متجر OUTLAW | أوتلو</p>
+                    </div>
+                </div>
+                <button onclick="closeTermsModal()" class="w-9 h-9 rounded-xl bg-oa-bg/60 hover:bg-oa-primary text-oa-muted hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-5 flex-1 text-right">
+                <div class="bg-oa-bg/80 border border-oa-border rounded-xl p-4 space-y-3">
+                    <h4 class="font-black text-oa-primary text-base">تمهيد</h4>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">منتجاتنا عبارة عن خدمات وجهود فريق المتجر، وتعتمد على الطلب، ولذلك لا توجد منتجات ملموسة تخضع للاستبدال والاسترجاع. ولا يمكن الاستبدال أو الاسترجاع وفقاً لطبيعة المنتج أو الخدمة المقدمة، ولكن يتم قبول الطلب وإلغاء الطلب حسب ما هو موضح أدناه.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">تنطبق هذه الشروط والأحكام على استخدامك قائمة المتجر الموجودة في سيرفر OUTLAW | أوتلو للحياة الواقعية.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">نحتفظ بحقنا بتغيير الشروط والأحكام من وقت لآخر، وعليه يتعين عليك الاطلاع على هذه الشروط والأحكام دورياً، ولا يتوجب علينا الاتصال بك أو إعلامك بأي تغييرات تم إجراؤها على الشروط والأحكام.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">عند دفعك المبلغ عن طريق جميع وسائل الدفع، فهذا يعتبر موافقة منك على جميع شروط وأحكام المتجر.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">يتم قبول الطلبات وإلغاء الطلبات في حال لم يتم البدء بتنفيذ الطلب، ويجب تقديم طلب الإلغاء قبل ذلك عبر الدعم الفني أو الديسكورد أو من خلال أرقام الدعم، أو من خلال خيار الإلغاء الذي يظهر قبل تحويل حالة الطلب إلى !! جاري تنفيذ الطلب !!.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">في حال تحويل الطلب إلى !! جاري تنفيذ الطلب !! فهذا يعني أنه تم البدء بالعمل على الطلب وإنجازه لك.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">لا يمكنك إلغاء الطلب بعد البدء في إنجازه، سواء انتهى كامل الإنجاز أو جزء منه، ويلتزم فريق إدارة المتجر بتسليمك الطلب بأسرع وقت ممكن.</p>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">عند استلام طلب الإلغاء وقبوله من المتجر، سوف يتم إرجاع مبلغ الطلب إلى حساب نفس اسم المستخدم خلال فترة عمل تتراوح من 7 إلى 24 يوم عمل.</p>
+                    <p class="text-xs sm:text-sm font-bold text-oa-primary leading-relaxed">ملاحظة: سيتم إرجاع المبلغ مخصوماً منه رسوم عمليات الدفع الإلكتروني من قيمة الطلب.</p>
+                </div>
+
+                <div class="bg-oa-bg/80 border border-oa-border rounded-xl p-4 space-y-3">
+                    <h4 class="font-black text-oa-primary text-base">شروط وسياسة الشراء والاسترجاع والاستبدال: OUTLAW | أوتلو</h4>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">جميع المشتريات تكون داخل سيرفر OUTLAW | أوتلو وخادمة فقط لا غير، ولذلك لا توجد منتجات ملموسة تخضع للاستبدال والاسترجاع.</p>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-oa-text leading-relaxed">
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">1</span><span>نحن غير ملزمين باسترجاع المبلغ نهائياً بعد إتمام عملية الشراء وتسليمك السلعة، بشرط ألا يكون فيها خلل واضح لا نستطيع حله برمجياً أو بأي حلول أخرى.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">2</span><span>جميع عمليات الدفع والتسليم تتم حصرياً من خلال منصة المتجر الرسمية عبر Tebex. يمنع تماماً إجراء أي تحويلات مالية خارج المنصة، والمتجر غير مسؤول عن أي عمليات دفع تتم خارج التذاكر أو نظام الفواتير في Tebex.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">3</span><span>في حال فقدانك للسلعة داخل المدينة، لا يحق لك المطالبة بالتعويض أو استرداد المبلغ إلا في حالة فقدانها بسبب خلل برمجي، ويتم تعويضك داخل السيرفر فقط ولا يحق لك استرداد المبلغ.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">4</span><span>لا يحق لك المطالبة بأي شيء في حال عدم وجود فيديو يوضح ذلك.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">5</span><span>لا يحق لك المطالبة باسترداد المبلغ أو التعويض في حال تم تعديل السلعة المباعة بما يخدم مصلحة اللاعبين الآخرين أو المصلحة العامة للسيرفر.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">6</span><span>في حال تم إرسال المبلغ بدون فاتورة على الموقع، لا يحق لك إتمام عملية الشراء إلا بعدما يتم استرجاع المبلغ لك وعمل فاتورة شراء.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">7</span><span>في حال شرائك لمنتج من المتجر، مدة تسليم المنتج 72 ساعة كحد أقصى من لحظة الدفع عبر Tebex.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">8</span><span>يحق لنا عدم تسليمك المنتج إلا بعد استلام المبلغ كاملاً.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">9</span><span>المقابلة الفورية هي رول للتفعيل، ويحق لك المحاولة 4 مرات فقط لا غير.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">10</span><span>عند شراء المقابلة الفورية وتبين مخالفتك لقوانين التفعيل أو الرقابة، لا يحق لك التعويض.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">11</span><span>المقابلة الفورية تكون لمرة واحدة فقط وتنتهي عند التفعيل.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">12</span><span>لديك محاولتان للتفعيل الفوري خلال اليوم الكامل، وبعدها يمكنك استعمال المحاولات المتبقية لك بعد 24 ساعة.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">13</span><span>يتم البدء بتأسيس المشروع بعد دفع المبلغ كاملاً، ويتم تسليمه خلال مدة يتم تحديدها قبل الدفع.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">14</span><span>لا يحق لك بيع السلعة أو إعطاؤها لأي شخص آخر داخل السيرفر أو خارجه، ويحق لنا سحب المنتج دون الرجوع لك.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">15</span><span>لا يحق لك تبديل المركبة أو استرجاعها نهائياً بعد إتمام الشراء.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">16</span><span>في حال تمت مخالفتك لقوانين السيرفر العامة وتمت محاسبتك بالباند، لا يحق لك المطالبة بأي مبلغ أو تعويض.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">17</span><span>عند دفعك المبلغ عن طريق جميع وسائل الدفع، فهذا يعتبر موافقة منك على جميع شروط وأحكام المتجر.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">18</span><span>جميع المشتريات تكون من خلال التذاكر المخصصة للمتجر فقط لا غير.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">19</span><span>فترة الاستفادة من جميع المنتجات تكون لموسم (سيزون) واحد فقط، ولا يحق لك التعويض في المواسم القادمة، وعلى حسب بعض المنتجات يتم تنسيق ذلك بشكل رسمي وواضح.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">20</span><span>المتجر غير مسؤول عن أي عملية شراء خارج التذاكر المخصصة للمتجر.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">21</span><span>تسري جميع القوانين على جميع المنتجات.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">22</span><span>يحق للإدارة الإضافة والتعديل على القوانين في أي وقت.</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-oa-bg/80 border border-oa-border rounded-xl p-4 space-y-3">
+                    <h4 class="font-black text-oa-primary text-base">شروط وسياسة نظام التعويض: OUTLAW | أوتلو</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-oa-text leading-relaxed">
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">1</span><span>يحق لك التعويض بمركبة أخرى بنفس القيمة، ويتم اختيارها من قبل المسؤولين عن المركبات التي يوجد بها خلل برمجي ولم يتم إصلاحه خلال مدة 7 أيام عمل.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">2</span><span>يحق لك عند استئجار مشروع، وفي حال إجراء صيانة داخلية في السيرفر تجاوزت 12 ساعة، أن نقوم بإضافة يوم إلى مدة الإيجار الخاصة بمشروعك.</span></li>
+                    </ul>
+                </div>
+
+                <div class="text-center py-2 space-y-1">
+                    <p class="font-black text-oa-primary">OUTLAW | أوتلو</p>
+                    <p class="text-xs text-oa-muted">شكراً لثقتكم بنا، ونتمنى لكم تجربة ممتعة داخل متجرنا وسيرفرنا.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== القائمة الجانبية (Menu Drawer) ==================== -->
     <div id="menuDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleMenuDrawer(false)" class="absolute inset-0 modal-backdrop"></div>
@@ -566,6 +643,11 @@
                 <button onclick="toggleMenuDrawer(false); toggleCartDrawer(true)" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-oa-darkRed/40 text-oa-text font-semibold text-sm flex items-center gap-3 transition">
                     <i class="fa-solid fa-bag-shopping text-oa-primary w-5"></i>
                     <span>سلة المشتريات</span>
+                </button>
+
+                <button onclick="toggleMenuDrawer(false); openTermsModal()" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-oa-darkRed/40 text-oa-text font-semibold text-sm flex items-center gap-3 transition">
+                    <i class="fa-solid fa-scale-balanced text-oa-primary w-5"></i>
+                    <span>الشروط والأحكام وسياسة الشراء</span>
                 </button>
 
                 <!-- زر لوحة تحكم الأدمن الحصري في القائمة الجانبية (مخفي تماماً إلا للإيميل المحدد) -->
@@ -660,7 +742,7 @@
                     </div>
                     <div>
                         <h3 class="text-base sm:text-lg font-black text-white">لوحة تحكم الأدمن الحصرية - OA</h3>
-                        <p class="text-[11px] text-oa-text/80 font-mono" dir="ltr">alqasimmustafa4@gmail.com</p>
+                        <p id="adminPanelEmail" class="text-[11px] text-oa-text/80 font-mono" dir="ltr"></p>
                     </div>
                 </div>
                 <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-oa-bg/80 hover:bg-oa-primary text-oa-text hover:text-white flex items-center justify-center transition">
@@ -702,16 +784,34 @@
     <!-- ==================== الأكواد البرمجية التفاعلية + Firebase Cloud Sync ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ================= 0. الثابت الحصري لإيميل الأدمن الوحيد =================
         const EXCLUSIVE_ADMIN_EMAIL = 'alqasimmustafa4@gmail.com';
 
-        // دالة التحقق الصارمة من صلاحية الأدمن (لا تقبل أي إيميل آخر إطلاقاً)
+        // (اختياري) ضع هنا إعدادات مشروع Firebase الخاص بك إذا لم تكن المنصة توفر __firebase_config
+        const MY_FIREBASE_CONFIG = null;
+        // مثال: { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." }
+
+        // مطابقة الإيميل فقط (لا تكفي وحدها لمنح الصلاحية)
         function isExclusiveAdmin(email) {
             if (!email || typeof email !== 'string') return false;
             return email.trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL;
+        }
+
+        // الصلاحية الحقيقية: مستخدم Firebase موثّق عبر Google + إيميل موثّق + مطابق للإيميل الحصري.
+        // لا يتم الاعتماد إطلاقاً على localStorage أو على إيميل يكتبه المستخدم يدوياً.
+        let adminVerified = false;
+        function refreshAdminState(user) {
+            adminVerified = !!(user && !user.isAnonymous && user.emailVerified === true
+                && (user.providerData || []).some(p => p.providerId === 'google.com')
+                && isExclusiveAdmin(user.email));
+        }
+        function isAdminSession() { return adminVerified === true; }
+
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         }
 
         // ================= 1. البيانات الافتراضية للمتجر =================
@@ -817,6 +917,11 @@
         
         // بيانات الجلسة للمستخدم الحالي
         let currentSession = JSON.parse(localStorage.getItem('oa_user_session')) || { email: '', name: '' };
+        // منع انتحال الأدمن: أي جلسة محلية بإيميل الأدمن تُلغى (الأدمن فقط عبر Google)
+        if (isExclusiveAdmin(currentSession.email)) {
+            currentSession = { email: '', name: '' };
+            localStorage.removeItem('oa_user_session');
+        }
         let currentAdminTab = 'hours';
 
         // ================= 2. تهيئة Firebase للمزامنة السحابية الفورية =================
@@ -825,43 +930,70 @@
         let firebaseUser = null;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'oa-outlaw-store';
 
+        let configUnsub = null;
+        let ordersUnsub = null;
+
         async function initCloudSync() {
             try {
+                let firebaseConfig = null;
                 if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
+                    firebaseConfig = JSON.parse(__firebase_config);
+                } else if (MY_FIREBASE_CONFIG) {
+                    firebaseConfig = MY_FIREBASE_CONFIG;
+                }
+                if (!firebaseConfig) return;
 
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // نحافظ على جلسة Google الموجودة (الأدمن) ولا نستبدلها بجلسة مجهولة
+                await auth.authStateReady();
+                if (!auth.currentUser) {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
                     } else {
                         await signInAnonymously(auth);
                     }
-
-                    onAuthStateChanged(auth, (user) => {
-                        firebaseUser = user;
-                        if (user) {
-                            if (user.email && isExclusiveAdmin(user.email)) {
-                                currentSession = { email: user.email, name: user.displayName || 'Admin' };
-                                localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
-                                applyAuthUI();
-                            }
-                            subscribeToStoreData();
-                        }
-                    });
                 }
+
+                onAuthStateChanged(auth, handleAuthChange);
             } catch (err) {
                 console.warn('Cloud sync fallback to local mode:', err);
             }
         }
 
-        function subscribeToStoreData() {
-            if (!db || !firebaseUser) return;
+        function handleAuthChange(user) {
+            firebaseUser = user;
+            refreshAdminState(user);
 
-            // الاستماع لتحديثات إعدادات المتجر (أوقات العمل والأسعار)
+            if (user && !user.isAnonymous && user.email) {
+                currentSession = { email: user.email, name: user.displayName || user.email.split('@')[0] };
+                if (isAdminSession()) {
+                    // لا نحفظ جلسة الأدمن محلياً؛ الاستعادة تتم من Firebase فقط
+                    localStorage.removeItem('oa_user_session');
+                } else {
+                    localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
+                }
+            } else if (isExclusiveAdmin(currentSession.email)) {
+                currentSession = { email: '', name: '' };
+            }
+
+            applyAuthUI();
+            subscribeToStoreData();
+            syncOrdersSubscription();
+        }
+
+        function subscribeToStoreData() {
+            if (!db || !firebaseUser) {
+                if (configUnsub) { configUnsub(); configUnsub = null; }
+                return;
+            }
+            if (configUnsub) return;
+
+            // الاستماع لتحديثات إعدادات المتجر (أوقات العمل والأسعار) - متاح للجميع
             const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
-            onSnapshot(settingsDocRef, (snap) => {
+            configUnsub = onSnapshot(settingsDocRef, (snap) => {
                 if (snap.exists()) {
                     const data = snap.data();
                     if (data.servicesData) {
@@ -875,16 +1007,24 @@
                     updateHomeCardsDisplay();
                 }
             }, (err) => console.error('Config snapshot error:', err));
+        }
 
-            // الاستماع للطلبات الواردة
+        // الطلبات الواردة: لا يتم الاستماع لها (ولا تحميلها) إلا للأدمن المتحقق منه
+        function syncOrdersSubscription() {
+            if (!db || !firebaseUser || !isAdminSession()) {
+                if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+                ordersList = [];
+                return;
+            }
+            if (ordersUnsub) return;
+
             const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-            onSnapshot(ordersColRef, (snapshot) => {
+            ordersUnsub = onSnapshot(ordersColRef, (snapshot) => {
                 const fetched = [];
                 snapshot.forEach(d => fetched.push({ docId: d.id, ...d.data() }));
                 fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
                 ordersList = fetched;
-                localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
-                if (isExclusiveAdmin(currentSession.email)) {
+                if (isAdminSession()) {
                     const countEl = document.getElementById('adminOrdersCount');
                     if (countEl) countEl.textContent = ordersList.length;
                     if (!document.getElementById('adminPanelModal').classList.contains('hidden') && currentAdminTab === 'orders') {
@@ -899,7 +1039,7 @@
             localStorage.setItem('oa_booking_config', JSON.stringify(bookingConfig));
             updateHomeCardsDisplay();
 
-            if (db && firebaseUser && isExclusiveAdmin(currentSession.email)) {
+            if (db && firebaseUser && isAdminSession()) {
                 try {
                     const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
                     await setDoc(settingsDocRef, {
@@ -921,7 +1061,7 @@
             const modalAdminQuickBtn = document.getElementById('modalAdminQuickBtn');
             const loginBtnText = document.getElementById('loginBtnText');
 
-            const isAdmin = isExclusiveAdmin(currentSession.email);
+            const isAdmin = isAdminSession();
 
             if (currentSession.email) {
                 loginBtnText.textContent = isAdmin ? 'الأدمن' : (currentSession.name || currentSession.email.split('@')[0]);
@@ -939,6 +1079,8 @@
                 adminSidebarBtn.classList.add('hidden');
                 modalAdminQuickBtn.classList.add('hidden');
                 closeAdminPanel();
+                const panelContent = document.getElementById('adminPanelContent');
+                if (panelContent) panelContent.innerHTML = '';
             }
         }
 
@@ -967,7 +1109,7 @@
                 document.getElementById('loggedNameDisplay').textContent = currentSession.name ? `الاسم: ${currentSession.name}` : '';
                 
                 const badge = document.getElementById('activeRoleBadge');
-                if (isExclusiveAdmin(currentSession.email)) {
+                if (isAdminSession()) {
                     badge.textContent = 'المالك / الأدمن الحصري';
                     badge.className = 'text-[11px] font-black px-2.5 py-0.5 rounded-md bg-oa-primary text-white';
                 } else {
@@ -998,6 +1140,12 @@
                 return;
             }
 
+            // إيميل الأدمن لا يُقبل بالإدخال اليدوي إطلاقاً - يجب التحقق عبر Google
+            if (isExclusiveAdmin(emailVal)) {
+                showToast('هذا الإيميل محجوز. سجّل الدخول عبر Google للتحقق من الهوية');
+                return;
+            }
+
             currentSession = {
                 email: emailVal,
                 name: nameVal || emailVal.split('@')[0]
@@ -1005,12 +1153,7 @@
             localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
             applyAuthUI();
             closeLoginModal();
-
-            if (isExclusiveAdmin(emailVal)) {
-                showToast('مرحباً بك! تم تفعيل صلاحيات لوحة تحكم الأدمن الحصرية');
-            } else {
-                showToast(`تم تسجيل الدخول بنجاح (${currentSession.name})`);
-            }
+            showToast(`تم تسجيل الدخول بنجاح (${currentSession.name})`);
         };
 
         window.handleGoogleLogin = async function() {
@@ -1023,15 +1166,20 @@
                 const result = await signInWithPopup(auth, provider);
                 const user = result.user;
                 if (user && user.email) {
+                    firebaseUser = user;
+                    refreshAdminState(user);
                     currentSession = {
                         email: user.email,
                         name: user.displayName || user.email.split('@')[0]
                     };
-                    localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
+                    if (isAdminSession()) localStorage.removeItem('oa_user_session');
+                    else localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
                     applyAuthUI();
+                    subscribeToStoreData();
+                    syncOrdersSubscription();
                     closeLoginModal();
 
-                    if (isExclusiveAdmin(user.email)) {
+                    if (isAdminSession()) {
                         showToast('مرحباً بك! تم تفعيل لوحة تحكم الأدمن الحصرية');
                     } else {
                         showToast(`أهلاً بك ${currentSession.name}`);
@@ -1042,22 +1190,31 @@
             }
         };
 
-        window.handleUserLogout = function() {
+        window.handleUserLogout = async function() {
             currentSession = { email: '', name: '' };
+            adminVerified = false;
             localStorage.removeItem('oa_user_session');
             applyAuthUI();
+            syncOrdersSubscription();
             closeLoginModal();
             showToast('تم تسجيل الخروج بنجاح');
+            if (auth) {
+                try {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                } catch (e) { console.warn(e); }
+            }
         };
 
         // ================= 4. لوحة تحكم الأدمن الحصرية (Admin Panel) =================
         window.openAdminPanel = function() {
             // حارس أمان صارم: يمنع فتح اللوحة نهائياً إلا لصاحب الإيميل الحصري
-            if (!isExclusiveAdmin(currentSession.email)) {
+            if (!isAdminSession()) {
                 showToast('غير مصرح لك بالوصول إلى هذه الصفحة');
                 return;
             }
             document.getElementById('adminOrdersCount').textContent = ordersList.length;
+            document.getElementById('adminPanelEmail').textContent = currentSession.email;
             document.getElementById('adminPanelModal').classList.remove('hidden');
             switchAdminTab(currentAdminTab);
         };
@@ -1067,7 +1224,7 @@
         };
 
         window.switchAdminTab = function(tabName) {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             currentAdminTab = tabName;
 
             document.querySelectorAll('.admin-tab-btn').forEach(btn => {
@@ -1085,7 +1242,7 @@
         };
 
         function renderAdminTabContent() {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             const container = document.getElementById('adminPanelContent');
 
             if (currentAdminTab === 'hours') {
@@ -1211,14 +1368,14 @@
                                 <div class="bg-oa-bg border border-oa-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div class="space-y-1">
                                         <div class="flex items-center gap-2">
-                                            <span class="font-mono font-black text-sm text-oa-primary">${ord.orderCode}</span>
-                                            <span class="text-[11px] px-2 py-0.5 rounded bg-oa-darkRed text-oa-text font-bold">${ord.status || 'قيد الانتظار'}</span>
+                                            <span class="font-mono font-black text-sm text-oa-primary">${esc(ord.orderCode)}</span>
+                                            <span class="text-[11px] px-2 py-0.5 rounded bg-oa-darkRed text-oa-text font-bold">${esc(ord.status || 'قيد الانتظار')}</span>
                                         </div>
                                         <p class="text-xs text-oa-text font-semibold">
-                                            الخدمات: ${(ord.items || []).map(i => `${i.title} (×${i.qty})`).join(' ، ')}
+                                            الخدمات: ${(ord.items || []).map(i => `${esc(i.title)} (×${esc(i.qty)})`).join(' ، ')}
                                         </p>
                                         <p class="text-[11px] text-oa-muted">
-                                            العميل: ${ord.customer || 'زائر'} | التاريخ: ${ord.dateStr || ''}
+                                            العميل: ${esc(ord.customer || 'زائر')} | التاريخ: ${esc(ord.dateStr || '')}
                                         </p>
                                     </div>
                                     <div class="flex items-center gap-2 self-end sm:self-center">
@@ -1239,24 +1396,24 @@
         }
 
         window.adminUpdateHour = function(idx, field, val) {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             bookingConfig.workingHours[idx][field] = val;
         };
 
         window.adminAddHourRow = function() {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             bookingConfig.workingHours.push({ day: 'يوم جديد', time: '05:00 مساءً - 11:00 مساءً' });
             renderAdminTabContent();
         };
 
         window.adminRemoveHour = function(idx) {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             bookingConfig.workingHours.splice(idx, 1);
             renderAdminTabContent();
         };
 
         window.adminSaveBookingSettings = async function() {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             bookingConfig.email = document.getElementById('adminBookingEmail').value.trim() || 'official18williamyt@gmail.com';
             bookingConfig.statusText = document.getElementById('adminBookingStatus').value.trim() || 'متاح للحجز';
             await persistStoreSettingsToCloud();
@@ -1264,7 +1421,7 @@
         };
 
         window.adminSaveServicesSettings = async function() {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             servicesData.interview.title = document.getElementById('adminIntTitle').value.trim() || servicesData.interview.title;
             servicesData.interview.price = parseFloat(document.getElementById('adminIntPrice').value) || 35.00;
             servicesData.interview.description = document.getElementById('adminIntDesc').value.trim();
@@ -1280,7 +1437,7 @@
         };
 
         window.adminToggleOrderStatus = async function(idx) {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             const ord = ordersList[idx];
             if (!ord) return;
             ord.status = ord.status === 'مكتمل' ? 'قيد الانتظار' : 'مكتمل';
@@ -1296,7 +1453,7 @@
         };
 
         window.adminDeleteOrder = async function(idx) {
-            if (!isExclusiveAdmin(currentSession.email)) return;
+            if (!isAdminSession()) return;
             const ord = ordersList[idx];
             ordersList.splice(idx, 1);
             localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
@@ -1432,7 +1589,7 @@
         // ================= 6. عرض قسم حجز موعد للزوار (بدون أي أزرار تعديل لغير الأدمن) =================
         function renderBookingSection(container) {
             const officialEmail = bookingConfig.email || 'official18williamyt@gmail.com';
-            const isAdmin = isExclusiveAdmin(currentSession.email);
+            const isAdmin = isAdminSession();
             
             container.innerHTML = `
                 <div class="bg-oa-bg/90 border border-oa-primary/50 rounded-xl p-4 space-y-3">
@@ -1708,6 +1865,13 @@
             const code = document.getElementById('generatedOrderNumber').textContent;
             copyTextToClipboard(code);
             showToast('تم نسخ رقم الطلب: ' + code);
+        };
+
+        window.openTermsModal = function() {
+            document.getElementById('termsModal').classList.remove('hidden');
+        };
+        window.closeTermsModal = function() {
+            document.getElementById('termsModal').classList.add('hidden');
         };
 
         window.toggleMenuDrawer = function(show) {
