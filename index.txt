@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OA | متجر سيرفر أوتلو - Outlaw Store</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo & Tajawal for Modern Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oa: {
+                            primary: '#C23C33',    // أحمر أساسي متوهج
+                            medium: '#82231E',     // أحمر متوسط للتدرجات
+                            darkRed: '#4B1310',    // أحمر داكن للخلفيات الثانوية
+                            bg: '#070303',         // أسود داكن جداً للخلفية الرئيسية
+                            card: '#1D0D0C',       // بني محمر داكن للبطاقات الرئيسية
+                            border: '#513E3D',     // رمادي محمر للحدود والفواصل
+                            muted: '#A88D8C',      // نصوص ثانوية وتفاصيل
+                            text: '#D9C6C5',       // نصوص أساسية فاتحة
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* إعدادات عامة وتمرير سلس */
+        * {
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #070303;
+            color: #D9C6C5;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* خلفية النجوم والجزيئات المتوهجة */
+        .starry-hero {
+            position: relative;
+            background: radial-gradient(ellipse at top, #2a0c0a 0%, #120505 45%, #070303 100%);
+            overflow: hidden;
+        }
+
+        #starCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* توهج الشعار السداسي */
+        .hex-glow {
+            filter: drop-shadow(0 0 22px rgba(194, 60, 51, 0.65));
+            animation: floatLogo 4s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* تصميم البطاقات الرئيسية المطابق للصورة */
+        .main-service-card {
+            background: linear-gradient(145deg, #1D0D0C 0%, #140807 100%);
+            border: 1px solid #513E3D;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at right center, rgba(194, 60, 51, 0.14), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .main-service-card:hover {
+            border-color: #C23C33;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -8px rgba(194, 60, 51, 0.35);
+        }
+
+        .main-service-card:hover::before {
+            opacity: 1;
+        }
+
+        /* المربع الأيقوني داخل البطاقة (مطابق للصورة المرفقة) */
+        .card-art-box {
+            background: linear-gradient(135deg, #120706 0%, #260d0b 100%);
+            border: 1px solid #513E3D;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-art-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(194, 60, 51, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(194, 60, 51, 0.08) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        /* نص عمودي OUTLAW */
+        .vertical-brand {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 2px;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B1310;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C23C33;
+        }
+
+        /* حركات النوافذ المنبثقة */
+        .modal-backdrop {
+            background-color: rgba(7, 3, 3, 0.85);
+            backdrop-filter: blur(8px);
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-panel {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-oa-primary selection:text-white">
+
+    <!-- ==================== الشريط العلوي (Header) ==================== -->
+    <header class="sticky top-0 z-40 bg-oa-bg/85 backdrop-blur-md border-b border-oa-border/50">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            
+            <!-- اليمين: زر القائمة الجانبية + السلة -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleMenuDrawer(true)" aria-label="القائمة"
+                    class="w-10 h-10 rounded-xl bg-oa-card border border-oa-border hover:border-oa-primary text-oa-text hover:text-white flex items-center justify-center transition active:scale-95">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+
+                <button onclick="toggleCartDrawer(true)" aria-label="سلة المشتريات"
+                    class="relative h-10 px-3 rounded-xl bg-oa-card border border-oa-border hover:border-oa-primary text-oa-text hover:text-white flex items-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-bag-shopping text-oa-primary"></i>
+                    <span class="text-xs font-bold hidden sm:inline">السلة</span>
+                    <span id="cartBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-oa-primary text-white text-[11px] font-extrabold flex items-center justify-center shadow-md shadow-oa-primary/40">
+                        0
+                    </span>
+                </button>
+            </div>
+
+            <!-- اليسار: زر تسجيل الدخول + زر لوحة تحكم الأدمن الحصري (مخفي تماماً لغير الأدمن) -->
+            <div class="flex items-center gap-2">
+                <button id="adminHeaderBtn" onclick="openAdminPanel()"
+                    class="hidden px-3 py-2 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium hover:from-oa-medium hover:to-oa-primary text-white font-black text-xs shadow-lg shadow-oa-primary/30 transition flex items-center gap-1.5 active:scale-95">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>لوحة تحكم الأدمن</span>
+                </button>
+
+                <button id="loginBtn" onclick="openLoginModal()"
+                    class="px-3.5 py-2 rounded-xl bg-oa-card hover:bg-oa-darkRed border border-oa-border hover:border-oa-primary text-oa-text font-bold text-xs sm:text-sm transition flex items-center gap-2 active:scale-95">
+                    <i class="fa-regular fa-user text-oa-primary text-xs"></i>
+                    <span id="loginBtnText">تسجيل دخول</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== القسم العلوي والشعار السداسي (Hero Section) ==================== -->
+    <section class="starry-hero pt-10 pb-12 px-4 border-b border-oa-border/30">
+        <!-- كانفاس النجوم والجزيئات المتوهجة -->
+        <canvas id="starCanvas"></canvas>
+
+        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center">
+            <!-- الشعار السداسي المتوهج باللون #C23C33 يتوسطه حرفي OA -->
+            <div class="hex-glow mb-4 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <svg width="132" height="146" viewBox="0 0 132 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- أقواس خارجية متوهجة مثل الصورة المرفقة -->
+                    <path d="M18 35C30 16 48 8 66 8C84 8 102 16 114 35" stroke="#C23C33" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
+                    <path d="M18 111C30 130 48 138 66 138C84 138 102 130 114 111" stroke="#C23C33" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
+                    
+                    <!-- الشكل السداسي الرئيسي -->
+                    <defs>
+                        <linearGradient id="oaHexGrad" x1="16" y1="16" x2="116" y2="130" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#C23C33"/>
+                            <stop offset="55%" stop-color="#82231E"/>
+                            <stop offset="100%" stop-color="#4B1310"/>
+                        </linearGradient>
+                        <linearGradient id="oaInnerBorder" x1="66" y1="20" x2="66" y2="126" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#D9C6C5" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#C23C33" stop-opacity="0.1"/>
+                        </linearGradient>
+                    </defs>
+
+                    <polygon points="66,18 114,45.5 114,100.5 66,128 18,100.5 18,45.5" fill="url(#oaHexGrad)" stroke="url(#oaInnerBorder)" stroke-width="2"/>
+                    
+                    <!-- حرفي OA بتصميم هندسي حاد داخل السداسي -->
+                    <g transform="translate(0, 2)">
+                        <!-- حرف O الهندسي -->
+                        <path d="M36 56L48 48L60 56V84L48 92L36 84V56Z" stroke="#D9C6C5" stroke-width="6.5" stroke-linejoin="round"/>
+                        <!-- حرف A الهندسي -->
+                        <path d="M70 92L83 48L96 92" stroke="#D9C6C5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M74 78H92" stroke="#C23C33" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M74 78H92" stroke="#D9C6C5" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-black text-oa-text tracking-wide">
+                متجر <span class="text-oa-primary">OA</span> الرسمي
+            </h1>
+            <p class="text-xs sm:text-sm text-oa-muted mt-1 max-w-md">
+                الخدمات الرسمية لسيرفر أوتلو | Outlaw — اختر القسم المطلوب للبدء
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== المحتوى الرئيسي: 3 بطاقات كبيرة مرتبة عمودياً ==================== -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 space-y-5">
+
+        <!-- البطاقة 1: قسم المقابلة -->
+        <div onclick="openSectionModal('interview')" role="button" tabindex="0"
+            class="main-service-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4 group">
+            
+            <!-- المربع الأيقوني على اليمين (مطابق لترتيب RTL والصورة المرفقة) -->
+            <div class="card-art-box w-36 h-36 sm:w-44 sm:h-44 rounded-xl shrink-0 p-2.5 flex flex-col justify-between">
+                <!-- الشريط العلوي داخل الصورة المصغرة -->
+                <div class="relative z-10 flex items-center justify-between gap-1">
+                    <div class="w-6 h-6 rounded-md bg-oa-primary/20 border border-oa-primary flex items-center justify-center text-[10px] font-black text-oa-text">
+                        OA
+                    </div>
+                    <span class="bg-gradient-to-l from-oa-primary to-oa-medium text-white text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-r-full rounded-l-md shadow">
+                        المقابلة الفورية
+                    </span>
+                </div>
+
+                <!-- الأيقونة المركزية والنص العمودي -->
+                <div class="relative z-10 flex items-center justify-between flex-1 pt-1">
+                    <div class="flex-1 flex flex-col items-center justify-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-oa-primary/15 border border-oa-primary/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-headset text-2xl sm:text-3xl text-oa-primary"></i>
+                        </div>
+                        <span class="text-[10px] text-oa-muted mt-1.5 font-semibold">VOICE INTERVIEW</span>
+                    </div>
+                    <span class="vertical-brand text-[9px] font-black text-oa-primary/80 select-none">OUTLAW</span>
+                </div>
+            </div>
+
+            <!-- تفاصيل البطاقة -->
+            <div class="flex-1 text-right py-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-oa-darkRed/70 border border-oa-primary/30 text-oa-primary text-[11px] font-bold mb-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-oa-primary animate-pulse"></span>
+                    متاح الآن
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-oa-text group-hover:text-oa-primary transition-colors">
+                    1. المقابلة
+                </h2>
+                <p class="text-xs sm:text-sm text-oa-muted mt-1.5 line-clamp-2 leading-relaxed">
+                    إجراء المقابلة الصوتية في أي وقت يناسبك دون الحاجة لحجز موعد مسبق ودخول مباشر للروم.
+                </p>
+                <div class="mt-4 flex items-center justify-between">
+                    <span id="cardInterviewPrice" class="text-lg font-black text-oa-primary">35.00$</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-oa-text bg-oa-darkRed/60 group-hover:bg-oa-primary px-3 py-1.5 rounded-lg transition-colors">
+                        <span>فتح القسم</span>
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- البطاقة 2: قسم حجز موعد -->
+        <div onclick="openSectionModal('booking')" role="button" tabindex="0"
+            class="main-service-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4 group">
+            
+            <!-- المربع الأيقوني على اليمين -->
+            <div class="card-art-box w-36 h-36 sm:w-44 sm:h-44 rounded-xl shrink-0 p-2.5 flex flex-col justify-between">
+                <div class="relative z-10 flex items-center justify-between gap-1">
+                    <div class="w-6 h-6 rounded-md bg-oa-primary/20 border border-oa-primary flex items-center justify-center text-[10px] font-black text-oa-text">
+                        OA
+                    </div>
+                    <span class="bg-gradient-to-l from-oa-primary to-oa-medium text-white text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-r-full rounded-l-md shadow">
+                        حجز موعد
+                    </span>
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between flex-1 pt-1">
+                    <div class="flex-1 flex flex-col items-center justify-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-oa-primary/15 border border-oa-primary/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-calendar-check text-2xl sm:text-3xl text-oa-primary"></i>
+                        </div>
+                        <span class="text-[10px] text-oa-muted mt-1.5 font-semibold">APPOINTMENT</span>
+                    </div>
+                    <span class="vertical-brand text-[9px] font-black text-oa-primary/80 select-none">OUTLAW</span>
+                </div>
+            </div>
+
+            <!-- تفاصيل البطاقة -->
+            <div class="flex-1 text-right py-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-oa-darkRed/70 border border-oa-border text-oa-muted text-[11px] font-bold mb-2">
+                    <i class="fa-regular fa-clock text-oa-primary"></i>
+                    <span id="cardBookingStatus">متاح للحجز</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-oa-text group-hover:text-oa-primary transition-colors">
+                    2. حجز موعد
+                </h2>
+                <p class="text-xs sm:text-sm text-oa-muted mt-1.5 line-clamp-2 leading-relaxed">
+                    التواصل الرسمي وحجز المواعيد عبر البريد الإلكتروني مع الاطلاع على أوقات العمل المعتمدة.
+                </p>
+                <div class="mt-4 flex items-center justify-between">
+                    <span class="text-xs font-bold text-oa-muted">عبر الإيميل الرسمي</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-oa-text bg-oa-darkRed/60 group-hover:bg-oa-primary px-3 py-1.5 rounded-lg transition-colors">
+                        <span>فتح القسم</span>
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- البطاقة 3: قسم الشخصية -->
+        <div onclick="openSectionModal('character')" role="button" tabindex="0"
+            class="main-service-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4 group">
+            
+            <!-- المربع الأيقوني على اليمين -->
+            <div class="card-art-box w-36 h-36 sm:w-44 sm:h-44 rounded-xl shrink-0 p-2.5 flex flex-col justify-between">
+                <div class="relative z-10 flex items-center justify-between gap-1">
+                    <div class="w-6 h-6 rounded-md bg-oa-primary/20 border border-oa-primary flex items-center justify-center text-[10px] font-black text-oa-text">
+                        OA
+                    </div>
+                    <span class="bg-gradient-to-l from-oa-primary to-oa-medium text-white text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-r-full rounded-l-md shadow">
+                        معلومات الشخصية
+                    </span>
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between flex-1 pt-1">
+                    <div class="flex-1 flex flex-col items-center justify-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-oa-primary/15 border border-oa-primary/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-id-card text-2xl sm:text-3xl text-oa-primary"></i>
+                        </div>
+                        <span class="text-[10px] text-oa-muted mt-1.5 font-semibold">CHARACTER</span>
+                    </div>
+                    <span class="vertical-brand text-[9px] font-black text-oa-primary/80 select-none">OUTLAW</span>
+                </div>
+            </div>
+
+            <!-- تفاصيل البطاقة -->
+            <div class="flex-1 text-right py-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-oa-darkRed/70 border border-oa-border text-oa-muted text-[11px] font-bold mb-2">
+                    <i class="fa-solid fa-sliders text-oa-primary"></i>
+                    4 خدمات متوفرة
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-oa-text group-hover:text-oa-primary transition-colors">
+                    3. الشخصية
+                </h2>
+                <p class="text-xs sm:text-sm text-oa-muted mt-1.5 line-clamp-2 leading-relaxed">
+                    تغيير الجنسية، تغيير تاريخ الميلاد، تغيير الاسم، أو حذف الشخصية داخل سيرفر أوتلو | Outlaw.
+                </p>
+                <div class="mt-4 flex items-center justify-between">
+                    <span id="cardCharacterPrice" class="text-lg font-black text-oa-primary">12.00$</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-oa-text bg-oa-darkRed/60 group-hover:bg-oa-primary px-3 py-1.5 rounded-lg transition-colors">
+                        <span>عرض الخدمات</span>
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="border-t border-oa-border/40 bg-oa-card/40 py-6 px-4 mt-8">
+        <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-oa-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-black text-oa-primary text-sm">OA</span>
+                <span>جميع الحقوق محفوظة لسيرفر أوتلو | Outlaw &copy; 2026</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openSectionModal('booking')" class="hover:text-oa-text transition">تواصل معنا</button>
+                <button onclick="toggleCartDrawer(true)" class="hover:text-oa-text transition">سلة المشتريات</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة عرض القسم التفاعلية (Section Modal) ==================== -->
+    <div id="sectionModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5">
+        <div class="modal-panel bg-oa-card border border-oa-border rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl shadow-black">
+            
+            <!-- رأس النافذة -->
+            <div class="px-5 py-4 border-b border-oa-border flex items-center justify-between bg-oa-darkRed/30 rounded-t-2xl">
+                <div class="flex items-center gap-2.5">
+                    <div id="modalHeaderIcon" class="w-9 h-9 rounded-xl bg-oa-primary/20 border border-oa-primary flex items-center justify-center text-oa-primary">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-oa-text">عنوان القسم</h3>
+                        <p id="modalSubtitle" class="text-xs text-oa-muted">سيرفر أوتلو | Outlaw</p>
+                    </div>
+                </div>
+                <button onclick="closeSectionModal()" class="w-9 h-9 rounded-xl bg-oa-bg/60 hover:bg-oa-primary text-oa-muted hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- محتوى النافذة القابل للتمرير -->
+            <div id="modalBody" class="p-5 overflow-y-auto space-y-5 flex-1 text-right">
+                <!-- يتم حقن المحتوى ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تفاصيل خدمة الشخصية الفرعية ==================== -->
+    <div id="subServiceModal" class="fixed inset-0 z-[60] hidden modal-backdrop flex items-center justify-center p-3 sm:p-5">
+        <div class="modal-panel bg-oa-card border border-oa-primary/60 rounded-2xl w-full max-w-xl max-h-[88vh] flex flex-col shadow-2xl">
+            <div class="px-5 py-4 border-b border-oa-border flex items-center justify-between bg-oa-darkRed/40 rounded-t-2xl">
+                <h3 id="subModalTitle" class="text-lg font-black text-oa-text">تفاصيل الخدمة</h3>
+                <button onclick="closeSubServiceModal()" class="w-8 h-8 rounded-lg bg-oa-bg/70 hover:bg-oa-primary text-oa-muted hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="subModalBody" class="p-5 overflow-y-auto space-y-4 flex-1 text-right">
+                <!-- تفاصيل الخدمة الفرعية -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== درج سلة المشتريات الجانبي (Cart Drawer) ==================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer(false)" class="absolute inset-0 modal-backdrop"></div>
+        <aside class="relative mr-auto w-full max-w-md h-full bg-oa-card border-r border-oa-border flex flex-col shadow-2xl z-10">
+            
+            <!-- رأس السلة -->
+            <div class="px-5 py-4 border-b border-oa-border flex items-center justify-between bg-oa-darkRed/30">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-oa-primary text-xl"></i>
+                    <h3 class="text-lg font-black text-oa-text">سلة المشتريات</h3>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-oa-bg/60 hover:bg-oa-primary text-oa-muted hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- عناصر السلة -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- يتم العرض ديناميكياً -->
+            </div>
+
+            <!-- ملخص الدفع -->
+            <div id="cartFooter" class="p-5 border-t border-oa-border bg-oa-bg/80 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-oa-muted font-semibold">عدد الخدمات:</span>
+                    <span id="cartCountSummary" class="font-bold text-oa-text">0</span>
+                </div>
+                <div class="flex items-center justify-between text-lg font-black">
+                    <span class="text-oa-text">الإجمالي الكلي:</span>
+                    <span id="cartTotalSummary" class="text-oa-primary">0.00$</span>
+                </div>
+                <button onclick="checkoutOrder()" id="checkoutBtn"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium hover:from-oa-medium hover:to-oa-primary text-white font-black text-sm shadow-lg shadow-oa-primary/30 transition flex items-center justify-center gap-2 active:scale-[0.99]">
+                    <i class="fa-brands fa-paypal text-lg"></i>
+                    <span>إتمام الطلب والدفع عبر PayPal</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== نافذة إيصال الطلب (Order Confirmation Modal) ==================== -->
+    <div id="orderSuccessModal" class="fixed inset-0 z-[70] hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="modal-panel bg-oa-card border border-oa-primary rounded-2xl w-full max-w-md p-6 text-center space-y-4 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-oa-primary/20 border-2 border-oa-primary text-oa-primary flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl font-black text-oa-text">تم إنشاء طلبك بنجاح!</h3>
+            <p class="text-xs sm:text-sm text-oa-muted leading-relaxed">
+                يرجى نسخ رقم الطلب أدناه وفتح تذكرة في سيرفر ديسكورد أوتلو | Outlaw خلال 24 ساعة لتفعيل الخدمة.
+            </p>
+            
+            <div class="bg-oa-bg border border-oa-border rounded-xl p-3.5 flex items-center justify-between">
+                <span class="text-xs text-oa-muted">رقم الطلب:</span>
+                <span id="generatedOrderNumber" class="font-mono font-black text-base text-oa-primary tracking-wider">#OA-00000</span>
+                <button onclick="copyOrderNumber()" class="px-3 py-1.5 rounded-lg bg-oa-darkRed hover:bg-oa-primary text-oa-text hover:text-white text-xs font-bold transition">
+                    نسخ
+                </button>
+            </div>
+
+            <div class="text-xs text-oa-muted bg-oa-darkRed/30 border border-oa-border/60 rounded-xl p-3">
+                إجمالي المدفوع: <strong id="paidAmountText" class="text-oa-text">0.00$</strong> عبر PayPal
+            </div>
+
+            <button onclick="closeOrderSuccessModal()" class="w-full py-3 rounded-xl bg-oa-primary hover:bg-oa-medium text-white font-bold text-sm transition">
+                حسناً، إغلاق
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== القائمة الجانبية (Menu Drawer) ==================== -->
+    <div id="menuDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleMenuDrawer(false)" class="absolute inset-0 modal-backdrop"></div>
+        <aside class="relative ml-auto w-72 h-full bg-oa-card border-l border-oa-border flex flex-col p-5 z-10">
+            <div class="flex items-center justify-between pb-4 border-b border-oa-border">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-oa-primary text-white font-black flex items-center justify-center text-sm">OA</span>
+                    <span class="font-black text-oa-text">القائمة الرئيسية</span>
+                </div>
+                <button onclick="toggleMenuDrawer(false)" class="w-8 h-8 rounded-lg bg-oa-bg text-oa-muted hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="mt-5 space-y-2 flex-1">
+                <button onclick="toggleMenuDrawer(false)" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-oa-darkRed/50 text-oa-text font-bold text-sm flex items-center gap-3">
+                    <i class="fa-solid fa-house text-oa-primary w-5"></i>
+                    <span>الصفحة الرئيسية</span>
+                </button>
+                <button onclick="toggleMenuDrawer(false); openSectionModal('interview')" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-oa-darkRed/40 text-oa-text font-semibold text-sm flex items-center gap-3 transition">
+                    <i class="fa-solid fa-headset text-oa-primary w-5"></i>
+                    <span>1. المقابلة</span>
+                </button>
+                <button onclick="toggleMenuDrawer(false); openSectionModal('booking')" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-oa-darkRed/40 text-oa-text font-semibold text-sm flex items-center gap-3 transition">
+                    <i class="fa-solid fa-calendar-check text-oa-primary w-5"></i>
+                    <span>2. حجز موعد</span>
+                </button>
+                <button onclick="toggleMenuDrawer(false); openSectionModal('character')" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-oa-darkRed/40 text-oa-text font-semibold text-sm flex items-center gap-3 transition">
+                    <i class="fa-solid fa-id-card text-oa-primary w-5"></i>
+                    <span>3. الشخصية</span>
+                </button>
+                <button onclick="toggleMenuDrawer(false); toggleCartDrawer(true)" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-oa-darkRed/40 text-oa-text font-semibold text-sm flex items-center gap-3 transition">
+                    <i class="fa-solid fa-bag-shopping text-oa-primary w-5"></i>
+                    <span>سلة المشتريات</span>
+                </button>
+
+                <!-- زر لوحة تحكم الأدمن الحصري في القائمة الجانبية (مخفي تماماً إلا للإيميل المحدد) -->
+                <button id="adminSidebarBtn" onclick="toggleMenuDrawer(false); openAdminPanel()"
+                    class="hidden w-full text-right px-3.5 py-3 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium text-white font-black text-sm flex items-center gap-3 shadow-md shadow-oa-primary/25 mt-3">
+                    <i class="fa-solid fa-crown w-5"></i>
+                    <span>لوحة تحكم الأدمن</span>
+                </button>
+            </nav>
+
+            <div class="pt-4 border-t border-oa-border text-xs text-oa-muted text-center">
+                OUTLAW | أوتلو
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== نافذة تسجيل الدخول / الحساب (Login Modal) ==================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="modal-panel bg-oa-card border border-oa-border rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="loginModalTitle" class="text-lg font-black text-oa-text">تسجيل الدخول</h3>
+                <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-oa-bg text-oa-muted hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- نموذج تسجيل الدخول للزوار -->
+            <div id="loginFormView" class="space-y-4">
+                <p class="text-xs text-oa-muted leading-relaxed">سجل دخولك بالبريد الإلكتروني لحفظ بيانات طلباتك أو الوصول إلى صلاحيات حسابك.</p>
+                
+                <div>
+                    <label class="block text-xs font-bold text-oa-text mb-1.5">البريد الإلكتروني (Email)</label>
+                    <input type="email" id="emailInput" placeholder="example@gmail.com" dir="ltr"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-oa-bg border border-oa-border focus:border-oa-primary outline-none text-sm text-oa-text text-left">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-oa-text mb-1.5">الاسم / يوزر الديسكورد (اختياري)</label>
+                    <input type="text" id="usernameInput" placeholder="مثال: OutlawPlayer"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-oa-bg border border-oa-border focus:border-oa-primary outline-none text-sm text-oa-text">
+                </div>
+
+                <button onclick="handleEmailLogin()" class="w-full py-3 rounded-xl bg-oa-primary hover:bg-oa-medium text-white font-black text-sm transition shadow-lg shadow-oa-primary/25">
+                    تسجيل الدخول بالبريد الإلكتروني
+                </button>
+
+                <div class="relative flex items-center justify-center py-1">
+                    <div class="border-t border-oa-border w-full"></div>
+                    <span class="bg-oa-card px-2 text-[11px] text-oa-muted">أو</span>
+                    <div class="border-t border-oa-border w-full"></div>
+                </div>
+
+                <button onclick="handleGoogleLogin()" class="w-full py-2.5 rounded-xl bg-oa-bg hover:bg-oa-darkRed/50 border border-oa-border hover:border-oa-primary text-oa-text font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-google text-oa-primary"></i>
+                    <span>المتابعة باستخدام Google</span>
+                </button>
+            </div>
+
+            <!-- عرض بيانات الحساب المسجل حالياً -->
+            <div id="loggedInView" class="hidden space-y-4">
+                <div class="bg-oa-bg border border-oa-border rounded-xl p-4 space-y-2 text-right">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-oa-muted">الحساب المسجل:</span>
+                        <span id="activeRoleBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-oa-darkRed text-oa-text">عضو</span>
+                    </div>
+                    <p id="loggedEmailDisplay" class="font-mono text-xs sm:text-sm font-bold text-oa-primary break-all" dir="ltr"></p>
+                    <p id="loggedNameDisplay" class="text-xs text-oa-muted"></p>
+                </div>
+
+                <button id="modalAdminQuickBtn" onclick="closeLoginModal(); openAdminPanel()"
+                    class="hidden w-full py-3 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium text-white font-black text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>فتح لوحة تحكم الأدمن</span>
+                </button>
+
+                <button onclick="handleUserLogout()" class="w-full py-2.5 rounded-xl bg-oa-darkRed/60 hover:bg-oa-primary text-oa-text hover:text-white font-bold text-xs transition">
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة لوحة تحكم الأدمن الحصرية (Exclusive Admin Panel) ==================== -->
+    <div id="adminPanelModal" class="fixed inset-0 z-[65] hidden modal-backdrop flex items-center justify-center p-2 sm:p-5">
+        <div class="modal-panel bg-oa-card border-2 border-oa-primary rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl shadow-oa-primary/20">
+            
+            <!-- رأس لوحة الأدمن -->
+            <div class="px-5 py-4 border-b border-oa-border flex items-center justify-between bg-gradient-to-l from-oa-darkRed to-oa-bg rounded-t-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-oa-primary text-white flex items-center justify-center text-lg shadow">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white">لوحة تحكم الأدمن الحصرية - OA</h3>
+                        <p class="text-[11px] text-oa-text/80 font-mono" dir="ltr">alqasimmustafa4@gmail.com</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-oa-bg/80 hover:bg-oa-primary text-oa-text hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- تبويبات لوحة الأدمن -->
+            <div class="px-4 pt-3 border-b border-oa-border bg-oa-bg/60 flex items-center gap-2 overflow-x-auto">
+                <button onclick="switchAdminTab('hours')" id="tabBtn-hours"
+                    class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-black border-b-2 border-oa-primary text-oa-primary bg-oa-card whitespace-nowrap">
+                    <i class="fa-regular fa-clock ml-1.5"></i>أوقات العمل والحجز
+                </button>
+                <button onclick="switchAdminTab('services')" id="tabBtn-services"
+                    class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-oa-muted hover:text-oa-text whitespace-nowrap">
+                    <i class="fa-solid fa-tags ml-1.5"></i>الأسعار والخدمات
+                </button>
+                <button onclick="switchAdminTab('orders')" id="tabBtn-orders"
+                    class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-oa-muted hover:text-oa-text whitespace-nowrap">
+                    <i class="fa-solid fa-receipt ml-1.5"></i>الطلبات الواردة (<span id="adminOrdersCount">0</span>)
+                </button>
+            </div>
+
+            <!-- محتوى لوحة الأدمن -->
+            <div id="adminPanelContent" class="p-5 overflow-y-auto flex-1 space-y-5 text-right">
+                <!-- يتم حقن محتوى التبويب النشط هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق (Toast Notification) ==================== -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+        <div class="bg-oa-card border border-oa-primary text-oa-text px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-circle-check text-oa-primary"></i>
+            <span id="toastMessage">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- ==================== الأكواد البرمجية التفاعلية + Firebase Cloud Sync ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ================= 0. الثابت الحصري لإيميل الأدمن الوحيد =================
+        const EXCLUSIVE_ADMIN_EMAIL = 'alqasimmustafa4@gmail.com';
+
+        // دالة التحقق الصارمة من صلاحية الأدمن (لا تقبل أي إيميل آخر إطلاقاً)
+        function isExclusiveAdmin(email) {
+            if (!email || typeof email !== 'string') return false;
+            return email.trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL;
+        }
+
+        // ================= 1. البيانات الافتراضية للمتجر =================
+        const DEFAULT_SERVICES_DATA = {
+            interview: {
+                id: 'srv-interview',
+                title: 'المقابلة الفورية',
+                price: 35.00,
+                description: 'تمكنك هذه الخدمة من إجراء المقابلة الصوتية في أي وقت يناسبك دون الحاجة إلى حجز موعد مسبق، حيث يمكنك الدخول إلى روم المقابلة والانتظار حتى يتم سحبك من قبل الإدارة.',
+                features: [
+                    'إمكانية التقديم للاختبار الصوتي في أي وقت.',
+                    'دخول مباشر إلى روم المقابلة عند توفر الإدارة.',
+                    'لا تحتاج إلى انتظار موعد محدد.'
+                ],
+                notes: [
+                    'الخدمة تمنحك فرصة مقابلة واحدة فقط وتنتهي بعد التفعيل.',
+                    'في حال الرسوب في الاختبار الصوتي 4 مرات، يتم إلغاء الرتبة تلقائيًا.',
+                    'لديك محاولتان للتفعيل في اليوم، ويمكنك استخدام المحاولات المتبقية بعد مرور 24 ساعة.',
+                    'يجب أن يكون عمرك 18 سنة أو أكثر.',
+                    'لا يمكن استرجاع المبلغ بعد بدء استخدام الخدمة.',
+                    'الخدمة رقمية وتطبق على حساب واحد فقط داخل السيرفر.'
+                ]
+            },
+            characterServices: [
+                {
+                    id: 'char-nationality',
+                    title: 'تغيير الجنسية',
+                    price: 12.00,
+                    icon: 'fa-earth-americas',
+                    heading: 'خدمة تغيير جنسية الشخصية داخل GTA:',
+                    description: 'تتيح لك هذه الخدمة تغيير جنسية شخصيتك داخل سيرفر أوتلو | outlaw في لعبة GTA بعد إتمام عملية الدفع عبر منصة PayPal. بمجرد تفعيل الخدمة، سيتم تعديل الجنسية الخاصة بشخصيتك إلى الجنسية التي تختارها.',
+                    delivery: 'بعد الدفع، يجب فتح تذكرة في ديسكورد خلال 24 ساعة وذكر رقم الطلب + اسم الشخصية + الجنسية الجديدة. يتم تنفيذ الطلب خلال 72 ساعة كحد أقصى. ملاحظة: الخدمة غير قابلة للاسترجاع بعد البدء بتنفيذ الطلب.',
+                    notes: [
+                        'التغيير سيتم فقط لشخصية واحدة تم تحديدها.',
+                        'يتم تنفيذ التغيير خلال 72 ساعة من الدفع.',
+                        'لا يمكن استرجاع المبلغ بعد تنفيذ التغيير.',
+                        'الخدمة تقتصر على تغيير الجنسية ولا تشمل تعديل أي خصائص أخرى للشخصية.'
+                    ]
+                },
+                {
+                    id: 'char-dob',
+                    title: 'تغيير تاريخ الميلاد',
+                    price: 12.00,
+                    icon: 'fa-cake-candles',
+                    heading: 'خدمة تغيير الميلاد الشخصية داخل GTA:',
+                    description: 'تتيح لك هذه الخدمة تغيير الميلاد شخصيتك داخل سيرفر أوتلو | outlaw في لعبة بعد إتمام عملية الدفع عبر منصة PayPal . بمجرد تفعيل الخدمة، سيتم تعديل الميلاد الخاصة بشخصيتك إلى الميلاد التي تختارها.',
+                    delivery: 'بعد الدفع، يجب فتح تذكرة في ديسكورد خلال 24 ساعة وذكر رقم الطلب + اسم الشخصية + الجنسية الجديدة. يتم تنفيذ الطلب خلال 72 ساعة كحد أقصى. ملاحظة: الخدمة غير قابلة للاسترجاع بعد البدء بتنفيذ الطلب.',
+                    notes: [
+                        'التغيير سيتم فقط لشخصية واحدة تم تحديدها.',
+                        'يتم تنفيذ التغيير خلال 72 ساعة من الدفع.',
+                        'لا يمكن استرجاع المبلغ بعد تنفيذ التغيير.',
+                        'الخدمة تقتصر على تغيير الميلاد ولا تشمل تعديل أي خصائص أخرى للشخصية.'
+                    ]
+                },
+                {
+                    id: 'char-name',
+                    title: 'تغيير الاسم',
+                    price: 12.00,
+                    icon: 'fa-signature',
+                    heading: 'خدمة تغيير الاسم الشخصية داخل GTA:',
+                    description: 'تتيح لك هذه الخدمة تغيير الاسم شخصيتك داخل سيرفر أوتلو | outlaw في لعبة GTA بعد إتمام عملية الدفع عبر منصة PayPal . بمجرد تفعيل الخدمة، سيتم تعديل الاسم الخاصة بشخصيتك إلى الاسم التي تختارها.',
+                    delivery: 'بعد الدفع، يجب فتح تذكرة في ديسكورد خلال 24 ساعة وذكر رقم الطلب + اسم الشخصية + الجنسية الجديدة. يتم تنفيذ الطلب خلال 72 ساعة كحد أقصى. ملاحظة: الخدمة غير قابلة للاسترجاع بعد البدء بتنفيذ الطلب.',
+                    notes: [
+                        'التغيير سيتم فقط لشخصية واحدة تم تحديدها.',
+                        'يتم تنفيذ التغيير خلال 72 ساعة من الدفع.',
+                        'لا يمكن استرجاع المبلغ بعد تنفيذ التغيير.',
+                        'الخدمة تقتصر على تغيير الاسم ولا تشمل تعديل أي خصائص أخرى للشخصية.'
+                    ]
+                },
+                {
+                    id: 'char-delete',
+                    title: 'حذف الشخصية',
+                    price: 12.00,
+                    icon: 'fa-user-xmark',
+                    heading: 'خدمة حذف الشخصية داخل GTA:',
+                    description: 'تتيح لك هذه الخدمة حذف شخصيتك داخل سيرفر أوتلو | outlaw في لعبة GTA بعد إتمام عملية الدفع عبر منصة PayPal . بمجرد تفعيل الخدمة، سيتم حذف شخصيتك الخاصة التي تختارها.',
+                    delivery: 'بعد الدفع، يجب فتح تذكرة في ديسكورد خلال 24 ساعة وذكر رقم الطلب + اسم الشخصية + الجنسية الجديدة. يتم تنفيذ الطلب خلال 72 ساعة كحد أقصى. ملاحظة: الخدمة غير قابلة للاسترجاع بعد البدء بتنفيذ الطلب.',
+                    notes: [
+                        'الحذف سيتم فقط لشخصية واحدة تم تحديدها.',
+                        'يتم تنفيذ التغيير خلال 72 ساعة من الدفع.',
+                        'لا يمكن استرجاع المبلغ بعد تنفيذ التغيير.',
+                        'الخدمة تقتصر على حذف شخصيتك ولا تشمل تعديل أي خصائص أخرى للشخصية.'
+                    ]
+                }
+            ]
+        };
+
+        const DEFAULT_BOOKING_CONFIG = {
+            email: 'official18williamyt@gmail.com',
+            statusText: 'متاح للحجز',
+            workingHours: [
+                { day: 'الأحد - الأربعاء', time: '04:00 مساءً - 12:00 منتصف الليل' },
+                { day: 'الخميس - الجمعة', time: '02:00 ظهراً - 03:00 فجراً' },
+                { day: 'السبت', time: '04:00 مساءً - 01:00 صباحاً' }
+            ]
+        };
+
+        // الحالة الحالية للمتجر
+        let servicesData = JSON.parse(localStorage.getItem('oa_services_data')) || structuredClone(DEFAULT_SERVICES_DATA);
+        let bookingConfig = JSON.parse(localStorage.getItem('oa_booking_config')) || structuredClone(DEFAULT_BOOKING_CONFIG);
+        let ordersList = JSON.parse(localStorage.getItem('oa_orders_list')) || [];
+        let cart = JSON.parse(localStorage.getItem('oa_cart')) || [];
+        
+        // بيانات الجلسة للمستخدم الحالي
+        let currentSession = JSON.parse(localStorage.getItem('oa_user_session')) || { email: '', name: '' };
+        let currentAdminTab = 'hours';
+
+        // ================= 2. تهيئة Firebase للمزامنة السحابية الفورية =================
+        let db = null;
+        let auth = null;
+        let firebaseUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'oa-outlaw-store';
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        firebaseUser = user;
+                        if (user) {
+                            if (user.email && isExclusiveAdmin(user.email)) {
+                                currentSession = { email: user.email, name: user.displayName || 'Admin' };
+                                localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
+                                applyAuthUI();
+                            }
+                            subscribeToStoreData();
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Cloud sync fallback to local mode:', err);
+            }
+        }
+
+        function subscribeToStoreData() {
+            if (!db || !firebaseUser) return;
+
+            // الاستماع لتحديثات إعدادات المتجر (أوقات العمل والأسعار)
+            const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
+            onSnapshot(settingsDocRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.servicesData) {
+                        servicesData = data.servicesData;
+                        localStorage.setItem('oa_services_data', JSON.stringify(servicesData));
+                    }
+                    if (data.bookingConfig) {
+                        bookingConfig = data.bookingConfig;
+                        localStorage.setItem('oa_booking_config', JSON.stringify(bookingConfig));
+                    }
+                    updateHomeCardsDisplay();
+                }
+            }, (err) => console.error('Config snapshot error:', err));
+
+            // الاستماع للطلبات الواردة
+            const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+            onSnapshot(ordersColRef, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach(d => fetched.push({ docId: d.id, ...d.data() }));
+                fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                ordersList = fetched;
+                localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
+                if (isExclusiveAdmin(currentSession.email)) {
+                    const countEl = document.getElementById('adminOrdersCount');
+                    if (countEl) countEl.textContent = ordersList.length;
+                    if (!document.getElementById('adminPanelModal').classList.contains('hidden') && currentAdminTab === 'orders') {
+                        renderAdminTabContent();
+                    }
+                }
+            }, (err) => console.error('Orders snapshot error:', err));
+        }
+
+        async function persistStoreSettingsToCloud() {
+            localStorage.setItem('oa_services_data', JSON.stringify(servicesData));
+            localStorage.setItem('oa_booking_config', JSON.stringify(bookingConfig));
+            updateHomeCardsDisplay();
+
+            if (db && firebaseUser && isExclusiveAdmin(currentSession.email)) {
+                try {
+                    const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
+                    await setDoc(settingsDocRef, {
+                        servicesData,
+                        bookingConfig,
+                        updatedBy: currentSession.email,
+                        updatedAt: Date.now()
+                    });
+                } catch (e) {
+                    console.error('Error saving to cloud:', e);
+                }
+            }
+        }
+
+        // ================= 3. إدارة واجهة المصادقة والصلاحيات الحصرية =================
+        function applyAuthUI() {
+            const adminHeaderBtn = document.getElementById('adminHeaderBtn');
+            const adminSidebarBtn = document.getElementById('adminSidebarBtn');
+            const modalAdminQuickBtn = document.getElementById('modalAdminQuickBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+
+            const isAdmin = isExclusiveAdmin(currentSession.email);
+
+            if (currentSession.email) {
+                loginBtnText.textContent = isAdmin ? 'الأدمن' : (currentSession.name || currentSession.email.split('@')[0]);
+            } else {
+                loginBtnText.textContent = 'تسجيل دخول';
+            }
+
+            // إظهار أو إخفاء أزرار لوحة الأدمن بصرامة تامة
+            if (isAdmin) {
+                adminHeaderBtn.classList.remove('hidden');
+                adminSidebarBtn.classList.remove('hidden');
+                modalAdminQuickBtn.classList.remove('hidden');
+            } else {
+                adminHeaderBtn.classList.add('hidden');
+                adminSidebarBtn.classList.add('hidden');
+                modalAdminQuickBtn.classList.add('hidden');
+                closeAdminPanel();
+            }
+        }
+
+        function updateHomeCardsDisplay() {
+            const intPrice = document.getElementById('cardInterviewPrice');
+            const charPrice = document.getElementById('cardCharacterPrice');
+            const bookStatus = document.getElementById('cardBookingStatus');
+
+            if (intPrice) intPrice.textContent = Number(servicesData.interview.price).toFixed(2) + '$';
+            if (charPrice && servicesData.characterServices.length > 0) {
+                charPrice.textContent = Number(servicesData.characterServices[0].price).toFixed(2) + '$';
+            }
+            if (bookStatus) bookStatus.textContent = bookingConfig.statusText || 'متاح للحجز';
+        }
+
+        window.openLoginModal = function() {
+            const formView = document.getElementById('loginFormView');
+            const loggedView = document.getElementById('loggedInView');
+            const modalTitle = document.getElementById('loginModalTitle');
+
+            if (currentSession.email) {
+                modalTitle.textContent = 'معلومات الحساب';
+                formView.classList.add('hidden');
+                loggedView.classList.remove('hidden');
+                document.getElementById('loggedEmailDisplay').textContent = currentSession.email;
+                document.getElementById('loggedNameDisplay').textContent = currentSession.name ? `الاسم: ${currentSession.name}` : '';
+                
+                const badge = document.getElementById('activeRoleBadge');
+                if (isExclusiveAdmin(currentSession.email)) {
+                    badge.textContent = 'المالك / الأدمن الحصري';
+                    badge.className = 'text-[11px] font-black px-2.5 py-0.5 rounded-md bg-oa-primary text-white';
+                } else {
+                    badge.textContent = 'عضو';
+                    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-oa-darkRed text-oa-text';
+                }
+            } else {
+                modalTitle.textContent = 'تسجيل الدخول';
+                formView.classList.remove('hidden');
+                loggedView.classList.add('hidden');
+                document.getElementById('emailInput').value = '';
+                document.getElementById('usernameInput').value = '';
+            }
+
+            document.getElementById('loginModal').classList.remove('hidden');
+        };
+
+        window.closeLoginModal = function() {
+            document.getElementById('loginModal').classList.add('hidden');
+        };
+
+        window.handleEmailLogin = function() {
+            const emailVal = document.getElementById('emailInput').value.trim();
+            const nameVal = document.getElementById('usernameInput').value.trim();
+
+            if (!emailVal || !emailVal.includes('@')) {
+                showToast('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+
+            currentSession = {
+                email: emailVal,
+                name: nameVal || emailVal.split('@')[0]
+            };
+            localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
+            applyAuthUI();
+            closeLoginModal();
+
+            if (isExclusiveAdmin(emailVal)) {
+                showToast('مرحباً بك! تم تفعيل صلاحيات لوحة تحكم الأدمن الحصرية');
+            } else {
+                showToast(`تم تسجيل الدخول بنجاح (${currentSession.name})`);
+            }
+        };
+
+        window.handleGoogleLogin = async function() {
+            if (!auth) {
+                showToast('يرجى إدخال بريدك الإلكتروني في الحقل أعلاه لتسجيل الدخول');
+                return;
+            }
+            try {
+                const provider = new GoogleAuthProvider();
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                if (user && user.email) {
+                    currentSession = {
+                        email: user.email,
+                        name: user.displayName || user.email.split('@')[0]
+                    };
+                    localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
+                    applyAuthUI();
+                    closeLoginModal();
+
+                    if (isExclusiveAdmin(user.email)) {
+                        showToast('مرحباً بك! تم تفعيل لوحة تحكم الأدمن الحصرية');
+                    } else {
+                        showToast(`أهلاً بك ${currentSession.name}`);
+                    }
+                }
+            } catch (error) {
+                showToast('تعذر فتح نافذة Google، يمكنك تسجيل الدخول بالإيميل مباشرة أعلاه');
+            }
+        };
+
+        window.handleUserLogout = function() {
+            currentSession = { email: '', name: '' };
+            localStorage.removeItem('oa_user_session');
+            applyAuthUI();
+            closeLoginModal();
+            showToast('تم تسجيل الخروج بنجاح');
+        };
+
+        // ================= 4. لوحة تحكم الأدمن الحصرية (Admin Panel) =================
+        window.openAdminPanel = function() {
+            // حارس أمان صارم: يمنع فتح اللوحة نهائياً إلا لصاحب الإيميل الحصري
+            if (!isExclusiveAdmin(currentSession.email)) {
+                showToast('غير مصرح لك بالوصول إلى هذه الصفحة');
+                return;
+            }
+            document.getElementById('adminOrdersCount').textContent = ordersList.length;
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+            switchAdminTab(currentAdminTab);
+        };
+
+        window.closeAdminPanel = function() {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+        };
+
+        window.switchAdminTab = function(tabName) {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            currentAdminTab = tabName;
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('border-oa-primary', 'text-oa-primary', 'bg-oa-card', 'font-black');
+                btn.classList.add('border-transparent', 'text-oa-muted', 'font-bold');
+            });
+
+            const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-oa-muted', 'font-bold');
+                activeBtn.classList.add('border-oa-primary', 'text-oa-primary', 'bg-oa-card', 'font-black');
+            }
+
+            renderAdminTabContent();
+        };
+
+        function renderAdminTabContent() {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            const container = document.getElementById('adminPanelContent');
+
+            if (currentAdminTab === 'hours') {
+                container.innerHTML = `
+                    <div class="bg-oa-bg border border-oa-border rounded-xl p-4 space-y-4">
+                        <h4 class="font-black text-oa-primary text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-envelope"></i>
+                            إعدادات التواصل وحالة الحجز
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-oa-muted mb-1">الإيميل الرسمي لاستقبال المواعيد</label>
+                                <input type="email" id="adminBookingEmail" value="${bookingConfig.email}" dir="ltr"
+                                    class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border focus:border-oa-primary outline-none text-xs text-oa-text text-left font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-oa-muted mb-1">حالة القسم في الرئيسية</label>
+                                <input type="text" id="adminBookingStatus" value="${bookingConfig.statusText}"
+                                    class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border focus:border-oa-primary outline-none text-xs text-oa-text">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-oa-bg border border-oa-border rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-oa-primary text-sm flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i>
+                                جدول أوقات العمل
+                            </h4>
+                            <button onclick="adminAddHourRow()" class="px-3 py-1.5 rounded-lg bg-oa-darkRed hover:bg-oa-primary text-white text-xs font-bold transition">
+                                + إضافة فترة
+                            </button>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            ${bookingConfig.workingHours.map((item, idx) => `
+                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-oa-card p-2.5 rounded-xl border border-oa-border">
+                                    <input type="text" value="${item.day}" onchange="adminUpdateHour(${idx}, 'day', this.value)" placeholder="الأيام"
+                                        class="sm:w-1/3 px-3 py-2 rounded-lg bg-oa-bg border border-oa-border text-xs text-oa-text font-bold">
+                                    <input type="text" value="${item.time}" onchange="adminUpdateHour(${idx}, 'time', this.value)" placeholder="الوقت"
+                                        class="flex-1 px-3 py-2 rounded-lg bg-oa-bg border border-oa-border text-xs text-oa-text">
+                                    <button onclick="adminRemoveHour(${idx})" class="px-3 py-2 rounded-lg bg-oa-darkRed hover:bg-oa-primary text-white text-xs font-bold transition">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <button onclick="adminSaveBookingSettings()" class="w-full py-3 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium text-white font-black text-sm shadow-lg shadow-oa-primary/25 transition">
+                        حفظ ونشر أوقات العمل وإعدادات الحجز
+                    </button>
+                `;
+            } 
+            else if (currentAdminTab === 'services') {
+                container.innerHTML = `
+                    <!-- تعديل خدمة المقابلة -->
+                    <div class="bg-oa-bg border border-oa-border rounded-xl p-4 space-y-3">
+                        <h4 class="font-black text-oa-primary text-sm">1. خدمة المقابلة الفورية</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs text-oa-muted mb-1">اسم الخدمة</label>
+                                <input type="text" id="adminIntTitle" value="${servicesData.interview.title}"
+                                    class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border text-xs text-oa-text font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-oa-muted mb-1">السعر ($)</label>
+                                <input type="number" step="0.01" id="adminIntPrice" value="${servicesData.interview.price}"
+                                    class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border text-xs text-oa-primary font-black">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-oa-muted mb-1">وصف الخدمة</label>
+                            <textarea id="adminIntDesc" rows="2" class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border text-xs text-oa-text">${servicesData.interview.description}</textarea>
+                        </div>
+                    </div>
+
+                    <!-- تعديل خدمات الشخصية الأربع -->
+                    <div class="bg-oa-bg border border-oa-border rounded-xl p-4 space-y-3">
+                        <h4 class="font-black text-oa-primary text-sm">2. خدمات الشخصية (4 خدمات)</h4>
+                        <div class="space-y-3">
+                            ${servicesData.characterServices.map((srv, idx) => `
+                                <div class="bg-oa-card border border-oa-border rounded-xl p-3 space-y-2">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-[11px] text-oa-muted mb-0.5">اسم الخدمة #${idx + 1}</label>
+                                            <input type="text" id="adminCharTitle-${idx}" value="${srv.title}"
+                                                class="w-full px-2.5 py-1.5 rounded-lg bg-oa-bg border border-oa-border text-xs text-oa-text font-bold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] text-oa-muted mb-0.5">السعر ($)</label>
+                                            <input type="number" step="0.01" id="adminCharPrice-${idx}" value="${srv.price}"
+                                                class="w-full px-2.5 py-1.5 rounded-lg bg-oa-bg border border-oa-border text-xs text-oa-primary font-black">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-oa-muted mb-0.5">الوصف</label>
+                                        <textarea id="adminCharDesc-${idx}" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-oa-bg border border-oa-border text-xs text-oa-text">${srv.description}</textarea>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <button onclick="adminSaveServicesSettings()" class="w-full py-3 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium text-white font-black text-sm shadow-lg shadow-oa-primary/25 transition">
+                        حفظ ونشر تعديلات الأسعار والخدمات
+                    </button>
+                `;
+            } 
+            else if (currentAdminTab === 'orders') {
+                if (ordersList.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-oa-bg border border-oa-border rounded-xl p-10 text-center text-oa-muted space-y-2">
+                            <i class="fa-solid fa-box-open text-3xl text-oa-border"></i>
+                            <p class="font-bold text-sm text-oa-text">لا توجد طلبات مسجلة حتى الآن</p>
+                            <p class="text-xs">ستظهر هنا جميع طلبات الشراء من السلة فور إتمامها.</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="space-y-3">
+                            ${ordersList.map((ord, idx) => `
+                                <div class="bg-oa-bg border border-oa-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-mono font-black text-sm text-oa-primary">${ord.orderCode}</span>
+                                            <span class="text-[11px] px-2 py-0.5 rounded bg-oa-darkRed text-oa-text font-bold">${ord.status || 'قيد الانتظار'}</span>
+                                        </div>
+                                        <p class="text-xs text-oa-text font-semibold">
+                                            الخدمات: ${(ord.items || []).map(i => `${i.title} (×${i.qty})`).join(' ، ')}
+                                        </p>
+                                        <p class="text-[11px] text-oa-muted">
+                                            العميل: ${ord.customer || 'زائر'} | التاريخ: ${ord.dateStr || ''}
+                                        </p>
+                                    </div>
+                                    <div class="flex items-center gap-2 self-end sm:self-center">
+                                        <span class="font-black text-base text-oa-primary ml-2">${Number(ord.total).toFixed(2)}$</span>
+                                        <button onclick="adminToggleOrderStatus(${idx})" class="px-3 py-1.5 rounded-lg bg-oa-card hover:bg-oa-primary border border-oa-border text-xs font-bold transition">
+                                            تغيير الحالة
+                                        </button>
+                                        <button onclick="adminDeleteOrder(${idx})" class="px-2.5 py-1.5 rounded-lg bg-oa-darkRed hover:bg-oa-primary text-white text-xs transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        window.adminUpdateHour = function(idx, field, val) {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            bookingConfig.workingHours[idx][field] = val;
+        };
+
+        window.adminAddHourRow = function() {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            bookingConfig.workingHours.push({ day: 'يوم جديد', time: '05:00 مساءً - 11:00 مساءً' });
+            renderAdminTabContent();
+        };
+
+        window.adminRemoveHour = function(idx) {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            bookingConfig.workingHours.splice(idx, 1);
+            renderAdminTabContent();
+        };
+
+        window.adminSaveBookingSettings = async function() {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            bookingConfig.email = document.getElementById('adminBookingEmail').value.trim() || 'official18williamyt@gmail.com';
+            bookingConfig.statusText = document.getElementById('adminBookingStatus').value.trim() || 'متاح للحجز';
+            await persistStoreSettingsToCloud();
+            showToast('تم حفظ ونشر أوقات العمل وإعدادات الحجز بنجاح');
+        };
+
+        window.adminSaveServicesSettings = async function() {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            servicesData.interview.title = document.getElementById('adminIntTitle').value.trim() || servicesData.interview.title;
+            servicesData.interview.price = parseFloat(document.getElementById('adminIntPrice').value) || 35.00;
+            servicesData.interview.description = document.getElementById('adminIntDesc').value.trim();
+
+            servicesData.characterServices.forEach((srv, idx) => {
+                srv.title = document.getElementById(`adminCharTitle-${idx}`).value.trim() || srv.title;
+                srv.price = parseFloat(document.getElementById(`adminCharPrice-${idx}`).value) || 12.00;
+                srv.description = document.getElementById(`adminCharDesc-${idx}`).value.trim();
+            });
+
+            await persistStoreSettingsToCloud();
+            showToast('تم حفظ ونشر تعديلات الأسعار والخدمات بنجاح');
+        };
+
+        window.adminToggleOrderStatus = async function(idx) {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            const ord = ordersList[idx];
+            if (!ord) return;
+            ord.status = ord.status === 'مكتمل' ? 'قيد الانتظار' : 'مكتمل';
+            localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
+
+            if (db && firebaseUser && ord.docId) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', ord.docId), { status: ord.status });
+                } catch (e) {}
+            }
+            renderAdminTabContent();
+            showToast('تم تحديث حالة الطلب');
+        };
+
+        window.adminDeleteOrder = async function(idx) {
+            if (!isExclusiveAdmin(currentSession.email)) return;
+            const ord = ordersList[idx];
+            ordersList.splice(idx, 1);
+            localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
+            document.getElementById('adminOrdersCount').textContent = ordersList.length;
+
+            if (db && firebaseUser && ord && ord.docId) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', ord.docId));
+                } catch (e) {}
+            }
+            renderAdminTabContent();
+            showToast('تم حذف الطلب');
+        };
+
+        // ================= 5. فتح وإغلاق الأقسام الثلاثة للزوار =================
+        window.openSectionModal = function(section) {
+            const modal = document.getElementById('sectionModal');
+            const titleEl = document.getElementById('modalTitle');
+            const subtitleEl = document.getElementById('modalSubtitle');
+            const iconEl = document.getElementById('modalHeaderIcon');
+            const bodyEl = document.getElementById('modalBody');
+
+            if (section === 'interview') {
+                const srv = servicesData.interview;
+                titleEl.textContent = `1. ${srv.title}`;
+                subtitleEl.textContent = `تفعيل فوري للمقابلة الصوتية - ${Number(srv.price).toFixed(2)}$`;
+                iconEl.innerHTML = '<i class="fa-solid fa-headset"></i>';
+
+                bodyEl.innerHTML = `
+                    <div class="bg-oa-bg/80 border border-oa-border rounded-xl p-4 leading-relaxed text-sm text-oa-text">
+                        ${srv.description}
+                    </div>
+
+                    <div class="bg-oa-darkRed/25 border border-oa-border/80 rounded-xl p-4 space-y-2.5">
+                        <h4 class="font-black text-oa-primary text-base flex items-center gap-2">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            مميزات الخدمة:
+                        </h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-oa-text pr-1">
+                            ${srv.features.map(f => `
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-oa-primary mt-1 text-xs"></i>
+                                    <span>${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-oa-bg/90 border border-oa-primary/40 rounded-xl p-4 space-y-2.5">
+                        <h4 class="font-black text-oa-primary text-base flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-xs"></i>
+                            ملاحظات هامة:
+                        </h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-oa-muted pr-1">
+                            ${srv.notes.map(n => `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-oa-primary font-bold">•</span>
+                                    <span>${n}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-oa-border">
+                        <div class="text-right w-full sm:w-auto">
+                            <span class="text-xs text-oa-muted block">سعر الخدمة</span>
+                            <span class="text-2xl font-black text-oa-primary">${Number(srv.price).toFixed(2)}$</span>
+                        </div>
+                        <button onclick="addToCart('${srv.id}', '${srv.title}', ${srv.price})"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium hover:from-oa-medium hover:to-oa-primary text-white font-black text-sm shadow-lg shadow-oa-primary/30 transition flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>إضافة إلى السلة (${Number(srv.price).toFixed(0)}$)</span>
+                        </button>
+                    </div>
+                `;
+            } 
+            else if (section === 'booking') {
+                titleEl.textContent = '2. حجز موعد';
+                subtitleEl.textContent = 'التواصل الرسمي وأوقات العمل المعتمدة';
+                iconEl.innerHTML = '<i class="fa-solid fa-calendar-check"></i>';
+                renderBookingSection(bodyEl);
+            } 
+            else if (section === 'character') {
+                titleEl.textContent = '3. خدمات الشخصية';
+                subtitleEl.textContent = 'تعديل بيانات أو حذف الشخصية داخل سيرفر أوتلو | Outlaw';
+                iconEl.innerHTML = '<i class="fa-solid fa-id-card"></i>';
+
+                bodyEl.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        ${servicesData.characterServices.map((item, idx) => `
+                            <div class="bg-oa-bg/90 border border-oa-border hover:border-oa-primary rounded-xl p-4 flex flex-col justify-between transition group">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-oa-darkRed/70 border border-oa-primary/40 flex items-center justify-center text-oa-primary">
+                                            <i class="fa-solid ${item.icon} text-lg"></i>
+                                        </div>
+                                        <span class="text-base font-black text-oa-primary bg-oa-darkRed/40 px-3 py-1 rounded-lg border border-oa-border">
+                                            ${Number(item.price).toFixed(2)}$
+                                        </span>
+                                    </div>
+                                    <h4 class="text-base font-black text-oa-text group-hover:text-oa-primary transition">
+                                        ${idx + 1}. ${item.title}
+                                    </h4>
+                                    <p class="text-xs text-oa-muted mt-1.5 line-clamp-2 leading-relaxed">
+                                        ${item.description}
+                                    </p>
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-oa-border/60 flex items-center gap-2">
+                                    <button onclick="openSubServiceModal('${item.id}')"
+                                        class="flex-1 py-2 px-3 rounded-lg bg-oa-card hover:bg-oa-darkRed border border-oa-border text-oa-text text-xs font-bold transition">
+                                        عرض التفاصيل
+                                    </button>
+                                    <button onclick="addToCart('${item.id}', '${item.title}', ${item.price})"
+                                        class="py-2 px-3.5 rounded-lg bg-oa-primary hover:bg-oa-medium text-white text-xs font-bold transition flex items-center gap-1.5 active:scale-95">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                        <span>إضافة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+        };
+
+        window.closeSectionModal = function() {
+            document.getElementById('sectionModal').classList.add('hidden');
+        };
+
+        // ================= 6. عرض قسم حجز موعد للزوار (بدون أي أزرار تعديل لغير الأدمن) =================
+        function renderBookingSection(container) {
+            const officialEmail = bookingConfig.email || 'official18williamyt@gmail.com';
+            const isAdmin = isExclusiveAdmin(currentSession.email);
+            
+            container.innerHTML = `
+                <div class="bg-oa-bg/90 border border-oa-primary/50 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs font-bold text-oa-primary flex items-center gap-1.5">
+                            <i class="fa-solid fa-envelope"></i>
+                            الإرسال عبر الإيميل:
+                        </span>
+                        <button onclick="copyEmailAddress('${officialEmail}')" class="text-xs bg-oa-darkRed hover:bg-oa-primary text-oa-text hover:text-white px-2.5 py-1 rounded-lg transition font-bold">
+                            <i class="fa-regular fa-copy ml-1"></i> نسخ الإيميل
+                        </button>
+                    </div>
+                    <div class="p-3 rounded-lg bg-oa-card border border-oa-border text-center font-mono text-sm sm:text-base font-bold text-oa-text select-all" dir="ltr">
+                        ${officialEmail}
+                    </div>
+
+                    <form onsubmit="sendBookingEmail(event)" class="space-y-3 pt-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-oa-muted mb-1">اسمك / اسم الشخصية</label>
+                                <input type="text" id="bookName" required placeholder="أدخل الاسم"
+                                    class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border focus:border-oa-primary outline-none text-xs text-oa-text">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-oa-muted mb-1">يوزر الديسكورد</label>
+                                <input type="text" id="bookDiscord" required placeholder="مثال: user#0000"
+                                    class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border focus:border-oa-primary outline-none text-xs text-oa-text">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-oa-muted mb-1">تفاصيل الموعد المطلوب</label>
+                            <textarea id="bookDetails" rows="2" required placeholder="اكتب سبب الموعد والوقت المقترح..."
+                                class="w-full px-3 py-2 rounded-lg bg-oa-card border border-oa-border focus:border-oa-primary outline-none text-xs text-oa-text"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-oa-primary hover:bg-oa-medium text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>إرسال طلب الموعد عبر الإيميل</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- أوقات العمل (للعرض فقط للزوار، وزر اختصار لوحة الأدمن يظهر حصراً للإيميل المحدد) -->
+                <div class="bg-oa-darkRed/20 border border-oa-border rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-black text-oa-text text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-oa-primary"></i>
+                            أوقات العمل
+                        </h4>
+                        ${isAdmin ? `
+                            <button onclick="closeSectionModal(); openAdminPanel(); switchAdminTab('hours');"
+                                class="px-3 py-1.5 rounded-lg bg-oa-primary text-white text-xs font-black flex items-center gap-1.5">
+                                <i class="fa-solid fa-crown"></i>
+                                <span>تعديل من لوحة الأدمن</span>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <div class="space-y-2">
+                        ${bookingConfig.workingHours.map(item => `
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-oa-bg/80 border border-oa-border/70 text-xs sm:text-sm">
+                                <span class="font-bold text-oa-text">${item.day}</span>
+                                <span class="text-oa-primary font-semibold">${item.time}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.copyEmailAddress = function(email) {
+            copyTextToClipboard(email);
+            showToast('تم نسخ الإيميل: ' + email);
+        };
+
+        window.sendBookingEmail = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value;
+            const discord = document.getElementById('bookDiscord').value;
+            const details = document.getElementById('bookDetails').value;
+            const targetEmail = bookingConfig.email || 'official18williamyt@gmail.com';
+            
+            const subject = encodeURIComponent(`حجز موعد - OA Outlaw (${name})`);
+            const body = encodeURIComponent(`الاسم: ${name}\nالديسكورد: ${discord}\nالتفاصيل:\n${details}`);
+            
+            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+            showToast('جاري فتح تطبيق البريد الإلكتروني...');
+        };
+
+        // ================= 7. تفاصيل خدمات الشخصية الفرعية =================
+        window.openSubServiceModal = function(serviceId) {
+            const item = servicesData.characterServices.find(s => s.id === serviceId);
+            if (!item) return;
+
+            document.getElementById('subModalTitle').textContent = `${item.title} (${Number(item.price).toFixed(2)}$)`;
+            document.getElementById('subModalBody').innerHTML = `
+                <div class="bg-oa-bg/85 border border-oa-border rounded-xl p-4 space-y-2">
+                    <h4 class="font-black text-oa-primary text-sm">${item.heading}</h4>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">${item.description}</p>
+                </div>
+
+                <div class="bg-oa-darkRed/25 border border-oa-border rounded-xl p-4 space-y-2">
+                    <h4 class="font-black text-oa-primary text-sm flex items-center gap-1.5">
+                        <i class="fa-brands fa-discord"></i>
+                        طريقة استلام الطلب:
+                    </h4>
+                    <p class="text-xs sm:text-sm text-oa-text leading-relaxed">${item.delivery}</p>
+                </div>
+
+                <div class="bg-oa-bg/90 border border-oa-primary/40 rounded-xl p-4 space-y-2">
+                    <h4 class="font-black text-oa-primary text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        ملاحظات هامة:
+                    </h4>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-oa-muted">
+                        ${item.notes.map(n => `
+                            <li class="flex items-start gap-2">
+                                <span class="text-oa-primary font-bold">•</span>
+                                <span>${n}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between gap-3 border-t border-oa-border">
+                    <span class="text-xl font-black text-oa-primary">${Number(item.price).toFixed(2)}$</span>
+                    <button onclick="addToCart('${item.id}', '${item.title}', ${item.price}); closeSubServiceModal();"
+                        class="px-5 py-3 rounded-xl bg-oa-primary hover:bg-oa-medium text-white font-black text-xs sm:text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>إضافة إلى السلة</span>
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('subServiceModal').classList.remove('hidden');
+        };
+
+        window.closeSubServiceModal = function() {
+            document.getElementById('subServiceModal').classList.add('hidden');
+        };
+
+        // ================= 8. إدارة سلة المشتريات وتسجيل الطلبات =================
+        window.addToCart = function(id, title, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, title, price: Number(price), qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${title}" إلى السلة`);
+        };
+
+        window.removeFromCart = function(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartUI();
+        };
+
+        window.updateQty = function(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                removeFromCart(id);
+            } else {
+                saveCart();
+                updateCartUI();
+            }
+        };
+
+        function saveCart() {
+            localStorage.setItem('oa_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('cartCountSummary').textContent = totalItems;
+            document.getElementById('cartTotalSummary').textContent = totalPrice.toFixed(2) + '$';
+
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-oa-muted">
+                        <div class="w-16 h-16 rounded-full bg-oa-bg border border-oa-border flex items-center justify-center mb-3 text-2xl text-oa-border">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="font-bold text-sm text-oa-text">سلة المشتريات فارغة</p>
+                        <p class="text-xs mt-1">اختر إحدى الخدمات لإضافتها إلى السلة</p>
+                    </div>
+                `;
+            } else {
+                checkoutBtn.disabled = false;
+                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-oa-bg border border-oa-border rounded-xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-oa-text">${item.title}</h4>
+                            <span class="text-xs font-black text-oa-primary">${(item.price * item.qty).toFixed(2)}$</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-oa-card border border-oa-border hover:border-oa-primary text-xs font-bold">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-oa-card border border-oa-border hover:border-oa-primary text-xs font-bold">+</button>
+                            <button onclick="removeFromCart('${item.id}')" class="w-7 h-7 rounded-lg bg-oa-darkRed/70 hover:bg-oa-primary text-white text-xs mr-1 transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        window.toggleCartDrawer = function(show) {
+            const drawer = document.getElementById('cartDrawer');
+            if (show) {
+                updateCartUI();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        };
+
+        window.checkoutOrder = async function() {
+            if (cart.length === 0) return;
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const randomNum = Math.floor(10000 + Math.random() * 90000);
+            const orderCode = `#OA-${randomNum}`;
+
+            const newOrder = {
+                orderCode,
+                items: structuredClone(cart),
+                total: totalPrice,
+                customer: currentSession.email || 'زائر',
+                status: 'قيد الانتظار',
+                dateStr: new Date().toLocaleString('ar-SA'),
+                timestamp: Date.now()
+            };
+
+            ordersList.unshift(newOrder);
+            localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
+
+            if (db && firebaseUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), newOrder);
+                } catch (e) {}
+            }
+
+            document.getElementById('generatedOrderNumber').textContent = orderCode;
+            document.getElementById('paidAmountText').textContent = totalPrice.toFixed(2) + '$';
+
+            cart = [];
+            saveCart();
+            updateCartUI();
+            toggleCartDrawer(false);
+            closeSectionModal();
+
+            document.getElementById('orderSuccessModal').classList.remove('hidden');
+        };
+
+        window.closeOrderSuccessModal = function() {
+            document.getElementById('orderSuccessModal').classList.add('hidden');
+        };
+
+        window.copyOrderNumber = function() {
+            const code = document.getElementById('generatedOrderNumber').textContent;
+            copyTextToClipboard(code);
+            showToast('تم نسخ رقم الطلب: ' + code);
+        };
+
+        window.toggleMenuDrawer = function(show) {
+            const drawer = document.getElementById('menuDrawer');
+            if (show) drawer.classList.remove('hidden');
+            else drawer.classList.add('hidden');
+        };
+
+        // ================= 9. أدوات مساعدة وخلفية النجوم =================
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer;
+        window.showToast = function(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        };
+
+        function initStarryBackground() {
+            const canvas = document.getElementById('starCanvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+                stars = [];
+                const count = Math.floor((canvas.width * canvas.height) / 4500);
+                const colors = ['#D9C6C5', '#C23C33', '#A88D8C', '#f59e0b'];
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 1.6 + 0.3,
+                        alpha: Math.random(),
+                        speed: (Math.random() - 0.5) * 0.02,
+                        driftY: Math.random() * 0.15 + 0.03,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            function animateStars() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let s of stars) {
+                    s.alpha += s.speed;
+                    if (s.alpha <= 0.1 || s.alpha >= 1) s.speed = -s.speed;
+                    s.y -= s.driftY;
+                    if (s.y < 0) s.y = canvas.height;
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animateStars);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateStars();
+        }
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            applyAuthUI();
+            updateHomeCardsDisplay();
+            updateCartUI();
+            initStarryBackground();
+            initCloudSync();
+        });
+    </script>
+</body>
+</html>
