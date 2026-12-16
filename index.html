@@ -952,15 +952,19 @@
 
                 // نحافظ على جلسة Google الموجودة (الأدمن) ولا نستبدلها بجلسة مجهولة
                 await auth.authStateReady();
+                // مراقبة حالة الدخول تُسجَّل دائماً حتى لو فشل الدخول المجهول
+                onAuthStateChanged(auth, handleAuthChange);
                 if (!auth.currentUser) {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (e) {
+                        console.warn('Anonymous sign-in failed (فعّل Anonymous في Firebase Authentication):', e);
                     }
                 }
-
-                onAuthStateChanged(auth, handleAuthChange);
             } catch (err) {
                 console.warn('Cloud sync fallback to local mode:', err);
             }
