@@ -925,11 +925,6 @@
         
         // بيانات الجلسة للمستخدم الحالي
         let currentSession = JSON.parse(localStorage.getItem('oa_user_session')) || { email: '', name: '' };
-        // منع انتحال الأدمن: أي جلسة محلية بإيميل الأدمن تُلغى (الأدمن فقط عبر Google)
-        if (isExclusiveAdmin(currentSession.email)) {
-            currentSession = { email: '', name: '' };
-            localStorage.removeItem('oa_user_session');
-        }
         let currentAdminTab = 'hours';
 
         // ================= 2. تهيئة Firebase للمزامنة السحابية الفورية =================
@@ -983,8 +978,6 @@
                 } else {
                     localStorage.setItem('oa_user_session', JSON.stringify(currentSession));
                 }
-            } else if (isExclusiveAdmin(currentSession.email)) {
-                currentSession = { email: '', name: '' };
             }
 
             applyAuthUI();
@@ -1155,12 +1148,8 @@
                 return;
             }
 
-            // إيميل الأدمن لا يُقبل بالإدخال اليدوي إطلاقاً - يجب التحقق عبر Google
-            if (isExclusiveAdmin(emailVal)) {
-                showToast('هذا الإيميل محجوز. سجّل الدخول عبر Google للتحقق من الهوية');
-                return;
-            }
-
+            // التسجيل بالإيميل متاح للجميع دائماً، لكنه لا يمنح أي صلاحية أدمن (حتى بإيميل الأدمن).
+            // صلاحية الأدمن تأتي فقط من حساب Google موثّق عبر Firebase.
             currentSession = {
                 email: emailVal,
                 name: nameVal || emailVal.split('@')[0]
