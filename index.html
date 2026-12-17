@@ -495,11 +495,8 @@
                     <span class="text-oa-text">الإجمالي الكلي:</span>
                     <span id="cartTotalSummary" class="text-oa-primary">0.00$</span>
                 </div>
-                <button onclick="checkoutOrder()" id="checkoutBtn"
-                    class="w-full py-3.5 rounded-xl bg-gradient-to-l from-oa-primary to-oa-medium hover:from-oa-medium hover:to-oa-primary text-white font-black text-sm shadow-lg shadow-oa-primary/30 transition flex items-center justify-center gap-2 active:scale-[0.99]">
-                    <i class="fa-brands fa-paypal text-lg"></i>
-                    <span>إتمام الطلب والدفع عبر PayPal</span>
-                </button>
+                <div id="paypalButtons" class="min-h-[45px]"></div>
+                <p id="paypalNote" class="text-xs text-oa-muted text-center"></p>
             </div>
         </aside>
     </div>
@@ -525,6 +522,7 @@
 
             <div class="text-xs text-oa-muted bg-oa-darkRed/30 border border-oa-border/60 rounded-xl p-3">
                 إجمالي المدفوع: <strong id="paidAmountText" class="text-oa-text">0.00$</strong> عبر PayPal
+                <br>رقم عملية PayPal: <strong id="paypalTxnId" class="text-oa-text font-mono break-all" dir="ltr"></strong>
             </div>
 
             <button onclick="closeOrderSuccessModal()" class="w-full py-3 rounded-xl bg-oa-primary hover:bg-oa-medium text-white font-bold text-sm transition">
@@ -569,12 +567,12 @@
                     <p class="text-xs sm:text-sm text-oa-text leading-relaxed">جميع المشتريات تكون داخل سيرفر OUTLAW | أوتلو وخادمة فقط لا غير، ولذلك لا توجد منتجات ملموسة تخضع للاستبدال والاسترجاع.</p>
                     <ul class="space-y-2.5 text-xs sm:text-sm text-oa-text leading-relaxed">
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">1</span><span>نحن غير ملزمين باسترجاع المبلغ نهائياً بعد إتمام عملية الشراء وتسليمك السلعة، بشرط ألا يكون فيها خلل واضح لا نستطيع حله برمجياً أو بأي حلول أخرى.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">2</span><span>جميع عمليات الدفع والتسليم تتم حصرياً من خلال منصة المتجر الرسمية عبر Tebex. يمنع تماماً إجراء أي تحويلات مالية خارج المنصة، والمتجر غير مسؤول عن أي عمليات دفع تتم خارج التذاكر أو نظام الفواتير في Tebex.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">2</span><span>جميع عمليات الدفع والتسليم تتم حصرياً من خلال منصة المتجر الرسمية عبر PayPal. يمنع تماماً إجراء أي تحويلات مالية خارج المنصة، والمتجر غير مسؤول عن أي عمليات دفع تتم خارج التذاكر أو نظام الفواتير في PayPal.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">3</span><span>في حال فقدانك للسلعة داخل المدينة، لا يحق لك المطالبة بالتعويض أو استرداد المبلغ إلا في حالة فقدانها بسبب خلل برمجي، ويتم تعويضك داخل السيرفر فقط ولا يحق لك استرداد المبلغ.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">4</span><span>لا يحق لك المطالبة بأي شيء في حال عدم وجود فيديو يوضح ذلك.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">5</span><span>لا يحق لك المطالبة باسترداد المبلغ أو التعويض في حال تم تعديل السلعة المباعة بما يخدم مصلحة اللاعبين الآخرين أو المصلحة العامة للسيرفر.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">6</span><span>في حال تم إرسال المبلغ بدون فاتورة على الموقع، لا يحق لك إتمام عملية الشراء إلا بعدما يتم استرجاع المبلغ لك وعمل فاتورة شراء.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">7</span><span>في حال شرائك لمنتج من المتجر، مدة تسليم المنتج 72 ساعة كحد أقصى من لحظة الدفع عبر Tebex.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">7</span><span>في حال شرائك لمنتج من المتجر، مدة تسليم المنتج 72 ساعة كحد أقصى من لحظة الدفع عبر PayPal.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">8</span><span>يحق لنا عدم تسليمك المنتج إلا بعد استلام المبلغ كاملاً.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">9</span><span>المقابلة الفورية هي رول للتفعيل، ويحق لك المحاولة 4 مرات فقط لا غير.</span></li>
                         <li class="flex items-start gap-2.5"><span class="shrink-0 w-6 h-6 rounded-md bg-oa-darkRed border border-oa-primary/40 text-oa-primary text-[11px] font-black flex items-center justify-center">10</span><span>عند شراء المقابلة الفورية وتبين مخالفتك لقوانين التفعيل أو الرقابة، لا يحق لك التعويض.</span></li>
@@ -715,7 +713,6 @@
                     </div>
                     <p id="loggedEmailDisplay" class="font-mono text-xs sm:text-sm font-bold text-oa-primary break-all" dir="ltr"></p>
                     <p id="loggedNameDisplay" class="text-xs text-oa-muted"></p>
-                    <p id="loggedDebug" class="text-[10px] text-oa-muted font-mono break-all" dir="ltr"></p>
                 </div>
 
                 <button id="modalAdminQuickBtn" onclick="closeLoginModal(); openAdminPanel()"
@@ -1112,13 +1109,6 @@
                 loggedView.classList.remove('hidden');
                 document.getElementById('loggedEmailDisplay').textContent = currentSession.email;
                 document.getElementById('loggedNameDisplay').textContent = currentSession.name ? `الاسم: ${currentSession.name}` : '';
-                {
-                    const u = auth && auth.currentUser;
-                    document.getElementById('loggedDebug').textContent = !auth
-                        ? 'DIAG: firebase NOT initialized (auth=null)'
-                        : !u ? 'DIAG: no firebase user'
-                        : `DIAG: anon=${u.isAnonymous} verified=${u.emailVerified} providers=[${(u.providerData||[]).map(x=>x.providerId).join(',')}] email=${u.email} admin=${isAdminSession()}`;
-                }
                 
                 const badge = document.getElementById('activeRoleBadge');
                 if (isAdminSession()) {
@@ -1383,7 +1373,7 @@
                                             الخدمات: ${(ord.items || []).map(i => `${esc(i.title)} (×${esc(i.qty)})`).join(' ، ')}
                                         </p>
                                         <p class="text-[11px] text-oa-muted">
-                                            العميل: ${esc(ord.customer || 'زائر')} | التاريخ: ${esc(ord.dateStr || '')}
+                                            العميل: ${esc(ord.customer || 'زائر')} | التاريخ: ${esc(ord.dateStr || '')}${ord.paypalId ? ' | PayPal: ' + esc(ord.paypalId) : ''}
                                         </p>
                                     </div>
                                     <div class="flex items-center gap-2 self-end sm:self-center">
@@ -1782,11 +1772,8 @@
             document.getElementById('cartTotalSummary').textContent = totalPrice.toFixed(2) + '$';
 
             const container = document.getElementById('cartItemsContainer');
-            const checkoutBtn = document.getElementById('checkoutBtn');
 
             if (cart.length === 0) {
-                checkoutBtn.disabled = true;
-                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
                 container.innerHTML = `
                     <div class="h-full flex flex-col items-center justify-center text-center py-12 text-oa-muted">
                         <div class="w-16 h-16 rounded-full bg-oa-bg border border-oa-border flex items-center justify-center mb-3 text-2xl text-oa-border">
@@ -1797,8 +1784,6 @@
                     </div>
                 `;
             } else {
-                checkoutBtn.disabled = false;
-                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
                 container.innerHTML = cart.map(item => `
                     <div class="bg-oa-bg border border-oa-border rounded-xl p-3.5 flex items-center justify-between gap-3">
                         <div class="flex-1">
@@ -1816,54 +1801,125 @@
                     </div>
                 `).join('');
             }
+
+            const drawerEl = document.getElementById('cartDrawer');
+            if (drawerEl && !drawerEl.classList.contains('hidden')) renderPayPalButtons();
         }
 
         window.toggleCartDrawer = function(show) {
             const drawer = document.getElementById('cartDrawer');
             if (show) {
-                updateCartUI();
                 drawer.classList.remove('hidden');
+                updateCartUI();
             } else {
                 drawer.classList.add('hidden');
             }
         };
 
-        window.checkoutOrder = async function() {
-            if (cart.length === 0) return;
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        // ================= الدفع عبر PayPal (الطريقة الوحيدة) =================
+        // ضع هنا Client ID الخاص بحسابك في PayPal (من developer.paypal.com ثم Apps & Credentials ثم Live)
+        const PAYPAL_CLIENT_ID = '';
+
+        let paypalSdkPromise = null;
+        let paypalButtonsInstance = null;
+        let paypalRenderId = 0;
+
+        function loadPayPalSdk() {
+            if (window.paypal) return Promise.resolve(window.paypal);
+            if (paypalSdkPromise) return paypalSdkPromise;
+            paypalSdkPromise = new Promise((resolve, reject) => {
+                const sc = document.createElement('script');
+                sc.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture`;
+                sc.onload = () => resolve(window.paypal);
+                sc.onerror = () => { paypalSdkPromise = null; reject(new Error('paypal-sdk-load')); };
+                document.head.appendChild(sc);
+            });
+            return paypalSdkPromise;
+        }
+
+        function cartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        async function renderPayPalButtons() {
+            const box = document.getElementById('paypalButtons');
+            const note = document.getElementById('paypalNote');
+            if (!box || !note) return;
+            const myId = ++paypalRenderId;
+
+            if (paypalButtonsInstance) { try { paypalButtonsInstance.close(); } catch (e) {} paypalButtonsInstance = null; }
+            box.innerHTML = '';
+
+            if (cart.length === 0) { note.textContent = 'أضف خدمة إلى السلة لإتمام الدفع'; return; }
+            if (!PAYPAL_CLIENT_ID) { note.textContent = 'الدفع عبر PayPal غير مفعّل بعد'; return; }
+            note.textContent = '';
+
+            try {
+                const paypal = await loadPayPalSdk();
+                if (myId !== paypalRenderId) return;
+                const instance = paypal.Buttons({
+                    style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+                    createOrder: (data, actions) => actions.order.create({
+                        purchase_units: [{
+                            description: 'OA Outlaw Store',
+                            amount: { currency_code: 'USD', value: cartTotal().toFixed(2) }
+                        }]
+                    }),
+                    onApprove: async (data, actions) => {
+                        const details = await actions.order.capture();
+                        await completeOrder(details);
+                    },
+                    onCancel: () => showToast('تم إلغاء عملية الدفع'),
+                    onError: () => showToast('تعذر إتمام الدفع عبر PayPal، حاول مرة أخرى')
+                });
+                if (myId !== paypalRenderId) return;
+                paypalButtonsInstance = instance;
+                await instance.render('#paypalButtons');
+            } catch (e) {
+                note.textContent = 'تعذر تحميل PayPal، تحقق من الاتصال وحاول مرة أخرى';
+            }
+        }
+
+        // يُستدعى فقط بعد نجاح الدفع وتأكيده من PayPal
+        async function completeOrder(details) {
+            const totalPrice = cartTotal();
             const randomNum = Math.floor(10000 + Math.random() * 90000);
             const orderCode = `#OA-${randomNum}`;
+            const payer = details && details.payer ? details.payer : {};
 
             const newOrder = {
                 orderCode,
                 items: structuredClone(cart),
                 total: totalPrice,
-                customer: currentSession.email || 'زائر',
+                customer: currentSession.email || payer.email_address || 'زائر',
+                payerEmail: payer.email_address || '',
+                paypalId: (details && details.id) || '',
+                paidVia: 'PayPal',
                 status: 'قيد الانتظار',
                 dateStr: new Date().toLocaleString('ar-SA'),
                 timestamp: Date.now()
             };
 
-            ordersList.unshift(newOrder);
-            localStorage.setItem('oa_orders_list', JSON.stringify(ordersList));
-
+            let saved = false;
             if (db && firebaseUser) {
                 try {
                     await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), newOrder);
-                } catch (e) {}
+                    saved = true;
+                } catch (e) { console.error('Order save error:', e); }
             }
 
             document.getElementById('generatedOrderNumber').textContent = orderCode;
             document.getElementById('paidAmountText').textContent = totalPrice.toFixed(2) + '$';
+            document.getElementById('paypalTxnId').textContent = newOrder.paypalId;
 
             cart = [];
             saveCart();
             updateCartUI();
             toggleCartDrawer(false);
             closeSectionModal();
-
             document.getElementById('orderSuccessModal').classList.remove('hidden');
-        };
+            if (!saved) showToast('تم الدفع، لكن تعذر حفظ الطلب. احتفظ برقم عملية PayPal وأرسله في التذكرة');
+        }
 
         window.closeOrderSuccessModal = function() {
             document.getElementById('orderSuccessModal').classList.add('hidden');
